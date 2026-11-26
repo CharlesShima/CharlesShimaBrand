@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { uploadImage } from '../lib/supabase'
 import Markdown from '../components/Markdown'
+import { FaqField, VideosField } from './BlogFields'
 
 export const slugify = (s) =>
   (s || '')
@@ -11,10 +12,12 @@ export const slugify = (s) =>
     .replace(/^-|-$/g, '')
     .slice(0, 80)
 
-export function Field({ field, value, onChange, record, folder }) {
+export function Field({ field, value, onChange, record, folder, setField }) {
   const id = `f-${field.name}`
   const common = { id, name: field.name }
   let input
+  if (field.type === 'faq') return <FaqField record={record} setField={setField} />
+  if (field.type === 'videos') return <VideosField record={record} setField={setField} />
   switch (field.type) {
     case 'textarea':
       input = <textarea {...common} rows={field.rows || 4} value={value ?? ''} onChange={(e) => onChange(e.target.value)} />

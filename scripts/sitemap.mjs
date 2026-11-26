@@ -18,7 +18,7 @@ const key = process.env.VITE_SUPABASE_ANON_KEY
 if (url && key) {
   try {
     const res = await fetch(`${url}/rest/v1/posts?select=slug,published_at&published=eq.true`, {
-      headers: { apikey: key, Authorization: `Bearer ${key}` },
+      headers: { apikey: key },
     })
     if (res.ok) posts = await res.json()
   } catch {

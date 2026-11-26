@@ -83,6 +83,11 @@ create table if not exists public.posts (
   cover_url text,
   seo_title text,
   seo_description text,
+  faq_enabled boolean not null default false,
+  faq jsonb not null default '[]'::jsonb,       -- [{ "q": "...", "a": "..." }]
+  videos jsonb not null default '[]'::jsonb,    -- [{ "url": "...", "title": "..." }]
+  video_position text not null default 'bottom',
+  updated_at timestamptz default now(),
   published boolean default false,
   published_at timestamptz default now(),
   created_at timestamptz default now()

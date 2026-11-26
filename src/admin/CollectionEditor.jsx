@@ -3,6 +3,7 @@ import { supabase } from '../lib/supabase'
 import { useContent } from '../lib/content'
 import { COLLECTIONS } from './schemas'
 import { Field } from './Fields'
+import AioChecklist from './AioChecklist'
 
 export default function CollectionEditor({ table }) {
   const schema = COLLECTIONS[table]
@@ -30,12 +31,26 @@ export default function CollectionEditor({ table }) {
     e.preventDefault()
     setBusy(true)
     const record = { ...editing }
+    if (table === 'posts') {
+      // drop empty FAQ boxes and video rows, and record when the post last changed
+      record.faq = (record.faq || []).filter((f) => f.q?.trim() || f.a?.trim())
+      record.videos = (record.videos || []).filter((v) => v.url?.trim())
+      if (!record.faq.length) record.faq_enabled = false
+      record.updated_at = new Date().toISOString()
+    }
     if (table === 'posts' && !record.slug) record.slug = (record.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
     const { error } = record.id
       ? await supabase.from(table).update(record).eq('id', record.id)
       : await supabase.from(table).insert(record)
     setBusy(false)
-    if (error) return setMsg(error.code === '23505' ? 'That web address is already used by another post.' : error.message)
+    if (error)
+      return setMsg(
+        error.code === '23505'
+          ? 'That web address is already used by another post.'
+          : /column .*(faq|videos|video_position|updated_at)/.test(error.message)
+            ? 'The database needs the blog update first: run supabase/update-2026-11-blog.sql in Supabase, then save again.'
+            : error.message
+      )
     setMsg(`Saved "${schema.label(record)}".`)
     setEditing(null)
     load()
@@ -53,7 +68,7 @@ export default function CollectionEditor({ table }) {
   }
 
   if (editing) {
-    return (
+    const form = (
       <form className="a-panel" onSubmit={save}>
         <div className="a-panel__head">
           <h2>{editing.id ? `Edit ${schema.item}` : `New ${schema.item}`}</h2>
@@ -69,6 +84,7 @@ export default function CollectionEditor({ table }) {
             folder={table}
             value={editing[f.name]}
             onChange={(v) => setEditing((r) => ({ ...r, [f.name]: v }))}
+            setField={(k, v) => setEditing((r) => ({ ...r, [k]: v }))}
           />
         ))}
         {msg && <p className="a-error">{msg}</p>}
@@ -83,6 +99,13 @@ export default function CollectionEditor({ table }) {
           )}
         </div>
       </form>
+    )
+    if (!schema.checklist) return form
+    return (
+      <div className="a-editor">
+        {form}
+        <AioChecklist record={editing} />
+      </div>
     )
   }
 

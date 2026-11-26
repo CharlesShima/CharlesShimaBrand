@@ -1824,36 +1824,6 @@ a.press__item:hover .press__title {
   object-fit: cover;
   margin-bottom: 2.5rem;
 }
-.prose {
-  font-family: var(--serif);
-  font-size: 1.3rem;
-  line-height: 1.6;
-  padding-bottom: 5rem;
-}
-.prose h2,
-.prose h3 {
-  font-family: var(--sans);
-  font-stretch: 108%;
-  margin: 2.2rem 0 0.8rem;
-}
-.prose h2 {
-  font-size: 1.6rem;
-}
-.prose h3 {
-  font-size: 1.3rem;
-}
-.prose a {
-  color: var(--purple);
-}
-.prose img {
-  margin: 2rem 0;
-}
-.prose blockquote {
-  margin: 2rem 0;
-  padding-left: 1.25rem;
-  border-left: 3px solid var(--purple);
-  font-style: italic;
-}
 
 /* =====================================================================
    Footer
@@ -1954,4 +1924,294 @@ a.press__item:hover .press__title {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* ---------- Blog post: byline and sharing ---------- */
+.post__dek {
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.35;
+  color: var(--volcanic);
+  margin-bottom: 1.25rem;
+}
+.post__byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: 0.95rem;
+  color: var(--volcanic);
+}
+.post__byline a {
+  color: var(--basalt);
+  font-weight: 650;
+}
+.post__share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--mist);
+}
+.post__share span {
+  font-weight: 650;
+  margin-right: 0.4rem;
+}
+.post__share a {
+  padding: 0.45rem 0.95rem;
+  border: 1.5px solid var(--basalt);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.post__share a:hover {
+  background: var(--basalt);
+  color: var(--white);
+}
+
+/* =====================================================================
+   Blog article typography: the site's Archivo for reading,
+   Instrument Serif for accents, brand colours for links and callouts
+   ===================================================================== */
+.prose {
+  font-family: var(--sans);
+  font-size: clamp(1.06rem, 1.2vw, 1.15rem);
+  line-height: 1.75;
+  color: var(--basalt);
+  padding-bottom: 2.5rem;
+}
+.prose > * {
+  max-width: 68ch;
+}
+.prose p {
+  margin: 0 0 1.35em;
+}
+.prose h2 {
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+  font-weight: 750;
+  font-stretch: 112%;
+  line-height: 1.2;
+  margin: 2.6rem 0 0.9rem;
+}
+.prose h3 {
+  font-size: clamp(1.15rem, 1.8vw, 1.3rem);
+  font-weight: 700;
+  font-stretch: 106%;
+  line-height: 1.3;
+  margin: 2rem 0 0.6rem;
+}
+.prose h2 + p,
+.prose h3 + p {
+  margin-top: 0;
+}
+.prose a {
+  color: var(--purple);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.prose a:hover {
+  text-decoration-thickness: 2px;
+}
+.prose strong {
+  font-weight: 700;
+}
+.prose ul,
+.prose ol {
+  margin: 0 0 1.5em;
+  padding-left: 1.4em;
+}
+.prose li {
+  margin-bottom: 0.5em;
+  padding-left: 0.25em;
+}
+/* the logo's diamond as the bullet */
+.prose ul {
+  list-style: none;
+  padding-left: 1.5em;
+}
+.prose ul > li {
+  position: relative;
+}
+.prose ul > li::before {
+  content: '';
+  position: absolute;
+  left: -1.2em;
+  top: 0.68em;
+  width: 0.42em;
+  height: 0.42em;
+  background: var(--purple-bright);
+  transform: rotate(45deg);
+}
+.prose ol > li::marker {
+  color: var(--purple);
+  font-weight: 700;
+}
+/* "In short" answers and callouts */
+.prose blockquote {
+  margin: 0 0 2rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--lilac-soft);
+  border-left: 4px solid var(--purple);
+  border-radius: 0 10px 10px 0;
+  font-size: 1.08em;
+  line-height: 1.65;
+}
+.prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+.prose blockquote strong {
+  color: var(--purple);
+}
+/* a single short sentence in quotes becomes a pull quote: > *"…"* */
+.prose blockquote:has(> p:only-child > em:only-child) {
+  background: none;
+  border-left-color: var(--marigold);
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+  line-height: 1.25;
+  padding: 0.25rem 0 0.25rem 1.5rem;
+}
+.prose img {
+  border-radius: 10px;
+  margin: 2rem 0;
+}
+.prose hr {
+  border: 0;
+  height: 1px;
+  background: var(--mist);
+  margin: 2.5rem 0;
+}
+.prose code {
+  font-size: 0.9em;
+  background: var(--lilac-soft);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+.post__head .display--post {
+  font-weight: 800;
+}
+
+/* ---------- Videos in posts ---------- */
+.videos {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0.5rem 0 2.5rem;
+}
+.videos--vertical {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+.video {
+  margin: 0;
+}
+.video__frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--basalt);
+}
+.video--vertical .video__frame {
+  aspect-ratio: 9 / 16;
+  max-width: 340px;
+}
+.video--tiktok .video__frame {
+  /* TikTok's player includes its caption area below the video */
+  aspect-ratio: 9 / 17.5;
+}
+.video__frame iframe,
+.video__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.video__poster {
+  padding: 0;
+  cursor: pointer;
+  background: var(--basalt);
+}
+.video__poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease, opacity 0.2s;
+  opacity: 0.88;
+}
+.video__poster:hover img {
+  transform: scale(1.03);
+  opacity: 1;
+}
+.video--tiktok .video__poster {
+  background: linear-gradient(150deg, #25f4ee 0%, var(--basalt) 38%, var(--basalt) 62%, #fe2c55 100%);
+}
+.video__brand {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  color: var(--white);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: 1.2rem;
+}
+.video__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  border-radius: 50%;
+  background: var(--marigold);
+  box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease;
+}
+.video__play::after {
+  content: '';
+  position: absolute;
+  left: 29px;
+  top: 22px;
+  border-left: 20px solid var(--basalt);
+  border-top: 14px solid transparent;
+  border-bottom: 14px solid transparent;
+}
+.video__poster:hover .video__play {
+  transform: scale(1.08);
+}
+.video figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-top: 0.6rem;
+  font-size: 0.92rem;
+  color: var(--volcanic);
+}
+.video figcaption a {
+  color: var(--purple);
+  font-weight: 600;
+}
+
+/* ---------- FAQ at the end of a post ---------- */
+.post-faq {
+  margin: 1rem 0 3rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--white);
+  border-radius: 14px;
+}
+.post-faq h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: 750;
+  font-stretch: 112%;
+  margin-bottom: 0.75rem;
+}
+.post-faq .faq-item:last-child {
+  border-bottom: 0;
 }

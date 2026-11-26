@@ -5,9 +5,9 @@
 
 export const defaultSettings = {
   siteName: 'Charles Shima',
-  seoTitle: 'Charles Shima | Architect of the Travelpreneur™ Economy & Global Speaker',
+  seoTitle: 'Charles Shima | Architect of the Travelpreneur™ Economy',
   seoDescription:
-    'Charles Shima helps travel creators turn what they know into income, beyond brand deals. Founder of Tourifique and global speaker on the creator economy, AI in travel, and Rwanda beyond safari.',
+    'Charles Shima, Architect of the Travelpreneur™ Economy, helps travel creators earn beyond brand deals. Founder of Tourifique. Global speaker on AI in travel.',
   ogImage: '/images/og-image.jpg',
 
   logoUrl: '/brand/logo-horizontal.png',

@@ -163,7 +163,7 @@ const css = `
 .h26-img img{max-width:100%;max-height:210px;width:auto;height:auto;object-fit:contain;display:block}
 .h26-quote{background:#fff8ec;border-left:6px solid #f2b33d;border-radius:16px;padding:26px;margin:0;line-height:1.65}
 .h26-quote footer{display:flex;flex-direction:column;margin-top:18px}.h26-quote span{color:#666}
-.h26-img.dark{background:#232323}.h26-outlet{font-weight:800;color:#6b3fa0;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}
+.h26-img.dark{background:#232323;padding:18px;box-sizing:border-box}.h26-img.dark img{max-width:86%}.h26-outlet{font-weight:800;color:#6b3fa0;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}
 .h26-venture{background:#fff;border-radius:22px;padding:28px;box-shadow:0 10px 30px rgba(75,46,99,.12);min-width:0}
 .h26-logo{max-width:240px;max-height:90px;width:auto;height:auto;object-fit:contain}
 .h26-logo-fallback{display:flex;align-items:center;gap:14px;font-size:2rem;color:#4b2e63}.h26-logo-fallback img{width:64px;height:64px;object-fit:contain}

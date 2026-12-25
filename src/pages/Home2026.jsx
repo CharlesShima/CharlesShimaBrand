@@ -5,7 +5,7 @@ const stages = [
   { img: '/images/procolombia-banner.png', title: 'Destination Colombia Roadshow', sub: 'ProColombia Vancouver Summit' },
   { img: '/images/black-innovation-zone-web-summit.jpg', title: 'Black Innovation Zone at Web Summit Vancouver', sub: 'Presented by BC Community Alliance', href: 'https://bccommunityalliance.com/upcoming-event-web-summit-x-black-innovation-zone/' },
   { img: '/images/black-travel-expo-2025-poster.webp', title: 'Black Travel Expo', sub: 'Atlanta' },
-  { img: '/images/phocuswright.png', title: 'Phocuswright', sub: 'Travel industry stage' },
+  { img: '/images/phocuswright.png', title: 'Phocuswright', sub: 'Recipient Of The Philip C. Wolf Memorial Scholarship', href: 'https://www.phocuswrightconference.com/Attend/The-Philip-Wolf-Memorial-Scholarship' },
   { img: '/images/founder-games.jpg', title: 'Founder Games Season 2', sub: 'Founder stage' },
 ]
 const quotes = [
@@ -17,6 +17,7 @@ const features = [
   { img: '/images/black-business-magazine.png', outlet: 'Black Business Magazine', title: 'Building a Travelpreneurs Ecosystem: Inside Tourifique', href: 'https://blackbusinessmagazine.ca/building-a-travelpreneurs-ecosystem-inside-tourifique/' },
   { img: '/images/voyageatl.png', outlet: 'VoyageATL', title: 'Exploring Life & Business with Charles Shima of Tourifique', href: 'https://voyageatl.com/interview/exploring-life-business-with-charles-shima-of-tourifique/' },
   { img: '/images/travel-trends-podcast.png', outlet: 'Travel Trends Podcast', title: 'Travel Trends Podcast S3E17', href: 'https://www.traveltrendspodcast.com/episodes/an-immigrant-who-built-an-afrocentric-platform-with-charles-shima-chief-storyteller-tourifique' },
+  { img: 'https://ik.imgkit.net/3vlqs5axxjf/external/https://ckbox.cloud/Nvtt0hWlKPm5OQkhAlsd/assets/nfRM_gTJjVFK/file?tr=h-65%2Cfo-auto', outlet: 'PhocusWire', title: 'Chasing a dream to digitalize immersive travel in Africa', href: 'https://www.phocuswire.com/chasing-dream-digitalize-immersive-travel-in-Africa' },
 ]
 async function saveBooking(payload) {
   if (!hasSupabase || !supabase) throw new Error('Booking is not available right now. Please email hello@shimacharles.ca.')

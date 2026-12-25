@@ -83,7 +83,7 @@ export default function Home2026() {
     })
   }, [])
   const tourifiqueLogo = logos.tourifique
-  const zanihezaLogo = logos.zaniheza
+  const zanihezaLogo = '/images/zaniheza-logo-standard-profile.png'
   return (
     <main className="h26">
       <style>{css}</style>

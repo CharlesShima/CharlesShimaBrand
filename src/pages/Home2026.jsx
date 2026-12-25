@@ -17,7 +17,7 @@ const features = [
   { img: '/images/black-business-magazine.png', outlet: 'Black Business Magazine', title: 'Building a Travelpreneurs Ecosystem: Inside Tourifique', href: 'https://blackbusinessmagazine.ca/building-a-travelpreneurs-ecosystem-inside-tourifique/' },
   { img: '/images/voyageatl.png', outlet: 'VoyageATL', title: 'Exploring Life & Business with Charles Shima of Tourifique', href: 'https://voyageatl.com/interview/exploring-life-business-with-charles-shima-of-tourifique/' },
   { img: '/images/travel-trends-podcast.png', outlet: 'Travel Trends Podcast', title: 'Travel Trends Podcast S3E17', href: 'https://www.traveltrendspodcast.com/episodes/an-immigrant-who-built-an-afrocentric-platform-with-charles-shima-chief-storyteller-tourifique' },
-  { img: 'https://ik.imgkit.net/3vlqs5axxjf/external/https://ckbox.cloud/Nvtt0hWlKPm5OQkhAlsd/assets/nfRM_gTJjVFK/file?tr=h-65%2Cfo-auto', outlet: 'PhocusWire', title: 'Chasing a dream to digitalize immersive travel in Africa', href: 'https://www.phocuswire.com/chasing-dream-digitalize-immersive-travel-in-Africa' },
+  { img: 'https://ik.imgkit.net/3vlqs5axxjf/external/https://ckbox.cloud/Nvtt0hWlKPm5OQkhAlsd/assets/nfRM_gTJjVFK/file?tr=h-65%2Cfo-auto', outlet: 'PhocusWire', dark: true, title: 'Chasing a dream to digitalize immersive travel in Africa', href: 'https://www.phocuswire.com/chasing-dream-digitalize-immersive-travel-in-Africa' },
 ]
 async function saveBooking(payload) {
   if (!hasSupabase || !supabase) throw new Error('Booking is not available right now. Please email hello@shimacharles.ca.')
@@ -115,7 +115,7 @@ export default function Home2026() {
       </div></section>
       <section className="h26-section purple"><div className="h26-wrap">
         <p className="h26-eyebrow">Featured in</p><h2>Conversations and coverage</h2>
-        <div className="h26-grid three">{features.map(f => <a key={f.href} className="h26-card light" href={f.href} target="_blank" rel="noreferrer"><div className="h26-img"><img src={f.img} alt={f.outlet} loading="lazy" /></div><p className="h26-outlet">{f.outlet}</p><h3>{f.title}</h3><span>Read or listen →</span></a>)}</div>
+        <div className="h26-grid three">{features.map(f => <a key={f.href} className="h26-card light" href={f.href} target="_blank" rel="noreferrer"><div className={f.dark ? 'h26-img dark' : 'h26-img'}><img src={f.img} alt={f.outlet} loading="lazy" /></div><p className="h26-outlet">{f.outlet}</p><h3>{f.title}</h3><span>Read or listen →</span></a>)}</div>
       </div></section>
       <section className="h26-section cream"><div className="h26-wrap">
         <p className="h26-eyebrow dark">Ventures</p><h2>Building the ecosystem</h2>
@@ -163,7 +163,7 @@ const css = `
 .h26-img img{max-width:100%;max-height:210px;width:auto;height:auto;object-fit:contain;display:block}
 .h26-quote{background:#fff8ec;border-left:6px solid #f2b33d;border-radius:16px;padding:26px;margin:0;line-height:1.65}
 .h26-quote footer{display:flex;flex-direction:column;margin-top:18px}.h26-quote span{color:#666}
-.h26-outlet{font-weight:800;color:#6b3fa0;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}
+.h26-img.dark{background:#232323}.h26-outlet{font-weight:800;color:#6b3fa0;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}
 .h26-venture{background:#fff;border-radius:22px;padding:28px;box-shadow:0 10px 30px rgba(75,46,99,.12);min-width:0}
 .h26-logo{max-width:240px;max-height:90px;width:auto;height:auto;object-fit:contain}
 .h26-logo-fallback{display:flex;align-items:center;gap:14px;font-size:2rem;color:#4b2e63}.h26-logo-fallback img{width:64px;height:64px;object-fit:contain}

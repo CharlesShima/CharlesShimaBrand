@@ -9,7 +9,7 @@ const stages = [
   { img: '/images/founder-games.jpg', title: 'Founder Games Season 2', sub: 'Founder stage' },
 ]
 const quotes = [
-  { text: 'Charles delivered a standout speaking engagement that captivated our audience and left a lasting impression. He spoke with authenticity, purpose, and vision.', name: 'Maurice Foley', avatar: '/images/testimonial-maurice-foley.jpg', role: 'Founder & CEO, Black Travel Expo' },
+  { text: 'Charles delivered a standout speaking engagement that captivated our audience and left a lasting impression. He spoke with authenticity, purpose, and vision.', name: 'Maurice Foley', avatar: '/images/testimonial-maurice-foley.jpg?v=2', role: 'Founder & CEO, Black Travel Expo' },
   { text: 'Charles Shima brought invaluable insights to the Destination Colombia Roadshow 2025 in Vancouver, sharing his expertise with authenticity and passion.', name: 'Juan Sebastian Sanchez Chica', initials: 'JS', role: 'Tourism Specialist, ProColombia Canada' },
   { text: 'Thanks again for appearing on Tour Pro Talks and for bringing so much value to the session.', name: 'Genevieve White', initials: 'GW', role: 'Campion Comms & Coaching, Tour Pro Talks' },
 ]

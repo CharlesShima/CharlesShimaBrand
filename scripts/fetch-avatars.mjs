@@ -2,8 +2,8 @@ import { writeFileSync, mkdirSync } from 'node:fs'
 mkdirSync('public/images', { recursive: true })
 const people = [
   ['testimonial-maurice-foley.jpg', ['https://travelnoire.com/meet-maurice-foley-founder-of-the-black-travel-expo']],
-  ['testimonial-juan-sanchez.jpg', ['https://www.linkedin.com/in/juan-sebastian-sanchez-chica-%F0%9F%87%A8%F0%9F%87%B4-62015a60/']],
-  ['testimonial-genevieve-white.jpg', ['https://campion-comms.co.uk/about-genevieve/']],
+  ['testimonial-juan-sanchez.jpg', ['https://theorg.com/org/procolombia/person/juan-sebastian-sanchez-chica']],
+  ['testimonial-genevieve-white.jpg', ['https://campioncopy.com/']],
 ]
 const ua = { 'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36' }
 for (const [file, pages] of people) {

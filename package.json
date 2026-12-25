@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/fetch-env.mjs && node scripts/make-og.mjs && vite build && node scripts/sitemap.mjs",
+    "build": "node scripts/fetch-env.mjs && node scripts/fetch-avatars.mjs && node scripts/make-og.mjs && vite build && node scripts/sitemap.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

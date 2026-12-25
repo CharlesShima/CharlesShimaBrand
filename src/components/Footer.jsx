@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useContent, whatsappLink } from '../lib/content'
 import { NAV } from './nav'
-
 export default function Footer() {
   const { settings } = useContent()
   const wa = whatsappLink(settings)
@@ -13,11 +12,8 @@ export default function Footer() {
         <div>
           <img className="site-footer__logo" src={settings.logoLightUrl} alt={settings.siteName} width="240" />
           <p className="site-footer__muted">Championing the Travelpreneur Economy.</p>
-          {settings.location && <p className="site-footer__muted">{settings.location}</p>}
         </div>
-        <nav aria-label="Footer">
-          {NAV.map((n) => (<Link key={n.to} to={n.to}>{n.label}</Link>))}
-        </nav>
+        <nav aria-label="Footer">{NAV.map((n) => (<Link key={n.to} to={n.to}>{n.label}</Link>))}</nav>
         <div className="site-footer__contact">
           <a href="mailto:hello@shimacharles.ca">hello@shimacharles.ca</a>
           {wa && <a href={wa} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
@@ -32,4 +28,6 @@ export default function Footer() {
       <div className="wrap site-footer__base"><span>© {new Date().getFullYear()} {settings.siteName}</span></div>
     </footer>
   )
+}
+
 }

@@ -10,8 +10,8 @@ const stages = [
 ]
 const quotes = [
   { text: 'Charles delivered a standout speaking engagement that captivated our audience and left a lasting impression. He spoke with authenticity, purpose, and vision.', name: 'Maurice Foley', avatar: '/images/testimonial-maurice-foley.jpg', role: 'Founder & CEO, Black Travel Expo' },
-  { text: 'Charles Shima brought invaluable insights to the Destination Colombia Roadshow 2025 in Vancouver, sharing his expertise with authenticity and passion.', name: 'Juan Sebastian Sanchez Chica', avatar: '/images/testimonial-juan-sanchez.jpg', role: 'Tourism Specialist, ProColombia Canada' },
-  { text: 'Thanks again for appearing on Tour Pro Talks and for bringing so much value to the session.', name: 'Genevieve White', avatar: '/images/testimonial-genevieve-white.jpg', role: 'Campion Comms & Coaching, Tour Pro Talks' },
+  { text: 'Charles Shima brought invaluable insights to the Destination Colombia Roadshow 2025 in Vancouver, sharing his expertise with authenticity and passion.', name: 'Juan Sebastian Sanchez Chica', initials: 'JS', role: 'Tourism Specialist, ProColombia Canada' },
+  { text: 'Thanks again for appearing on Tour Pro Talks and for bringing so much value to the session.', name: 'Genevieve White', initials: 'GW', role: 'Campion Comms & Coaching, Tour Pro Talks' },
 ]
 const features = [
   { img: '/images/black-business-magazine.png', outlet: 'Black Business Magazine', title: 'Building a Travelpreneurs Ecosystem: Inside Tourifique', href: 'https://blackbusinessmagazine.ca/building-a-travelpreneurs-ecosystem-inside-tourifique/' },
@@ -110,7 +110,7 @@ export default function Home2026() {
       </div></section>
       <section className="h26-section"><div className="h26-wrap">
         <p className="h26-eyebrow dark">Testimonials</p><h2>What hosts and partners say</h2>
-        <div className="h26-grid three">{quotes.map(q => <blockquote key={q.name} className="h26-quote"><p>“{q.text}”</p><footer style={{display:'flex',alignItems:'center',gap:14}}><img style={{width:64,height:64,flex:'0 0 64px',borderRadius:'50%',objectFit:'cover',border:'3px solid #f2b705',background:'#efe7dc'}} src={q.avatar} alt={q.name} loading="lazy" onError={(e)=>{e.currentTarget.style.display='none'}} /><span><strong>{q.name}</strong><span>{q.role}</span></span></footer></blockquote>)}</div>
+        <div className="h26-grid three">{quotes.map(q => <blockquote key={q.name} className="h26-quote"><p>“{q.text}”</p><footer style={{display:'flex',alignItems:'center',gap:14}}>{q.avatar ? <img style={{width:64,height:64,flex:'0 0 64px',borderRadius:'50%',objectFit:'cover',objectPosition:'center 20%',border:'3px solid #f2b705',background:'#efe7dc'}} src={q.avatar} alt={q.name} loading="lazy" /> : <span aria-hidden="true" style={{width:64,height:64,flex:'0 0 64px',borderRadius:'50%',display:'grid',placeItems:'center',border:'3px solid #f2b705',background:'#efe7dc',color:'#3b2a63',fontWeight:800}}>{q.initials}</span>}<span><strong>{q.name}</strong><span>{q.role}</span></span></footer></blockquote>)}</div>
       </div></section>
       <section className="h26-section purple"><div className="h26-wrap">
         <p className="h26-eyebrow">Featured in</p><h2>Conversations and coverage</h2>

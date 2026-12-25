@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { supabase, hasSupabase } from '../lib/supabase'
+import { supabase, cmsEnabled as hasSupabase } from '../lib/supabase'
 
 const stages = [
   { img: '/images/procolombia-banner.png', title: 'Destination Colombia Roadshow', sub: 'ProColombia Vancouver Summit' },

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo'
 import Faq from '../components/Faq'
-import { useContent } from '../lib/content'
+import { useContent } from '../lib/content';import { BookingForm, GuideForm } from './Home2026'
 import {
   AboutBlock,
   ConnectBand,
@@ -62,7 +62,7 @@ export function Contribute() {
   return (
     <>
       <Seo
-        title="How I help travel creators"
+        title="Coaching for aspiring Travelpreneurs"
         description="Build with Tourifique, storytelling and content, AI for travel creators, speaking, and coaching and mentorship: five ways Charles Shima helps travel creators earn beyond brand deals."
       />
       <PageHero title="How I help" intro="Five ways to turn what you know about travel into income, beyond brand deals." tone="lilac" />
@@ -87,7 +87,7 @@ export function Speaking() {
         intro="Keynotes, panels and workshops on the Travelpreneur™ Economy, AI in travel, and Rwanda beyond safari."
         tone="marigold"
       />
-      <SpeakingTopics />
+      <SpeakingTopics />      <SpeakingExtras />
       <SpeakingStrip pageMode />
       <ConnectBand />
     </>
@@ -129,6 +129,120 @@ export function NotFound() {
           Go to the home page
         </Link>
       </div>
+    </>
+  )
+}
+
+const STAGES = [
+  ['Destination Colombia Roadshow', 'Keynote and panel conversations on travel commerce and destination storytelling.'],
+  ['Black Innovation Zone', 'Innovation, ownership and building travel businesses that last.'],
+  ['Black Travel Expo', 'The Travelpreneur Economy and the next generation of travel founders.'],
+  ['Phocuswright', 'Scholarship recipient. Travel technology, distribution and where commerce is heading.'],
+  ['Founder Games', 'Founder lessons from building Tourifique and ZaNiheza in public.'],
+]
+const TESTIMONIAL_NAMES = ['Maurice', 'Juan', 'Genevieve', 'Franiece'] const UNUSED_TESTIMONIALS = [
+  ['Maurice', '/avatars/maurice.jpg', ''],
+  ['Juan', '/avatars/juan.jpg', ''],
+  ['Genevieve', '/avatars/genevieve.jpg', ''],
+  ['Franiece', '/avatars/franiece.jpg', ''],
+]
+export function SpeakingExtras() { const { testimonials = [] } = useContent(); const shown = testimonials.filter((t) => /Maurice|Juan|Genevieve|Franiece/i.test(t.name || '')).slice(0, 4); const list = shown.length ? shown : testimonials.slice(0, 4)
+  return (
+    <>
+      <section className="clean-section clean-wrap">
+        <h2>Speaking topics</h2>
+        <div className="clean-grid">
+          <article className="clean-card"><h3>The Travelpreneur Economy</h3><p>How independent travel founders, guides and storytellers are becoming a real economic force, and what destinations should do about it.</p></article>
+          <article className="clean-card"><h3>Travel Commerce</h3><p>How travel is discovered, booked and sold now: offers, distribution, trust and the economics behind the trip.</p></article>
+          <article className="clean-card"><h3>AI in travel</h3><p>A grounded look at AI for destinations, operators and Travelpreneurs, beyond the hype.</p></article>
+        </div>
+        <h2>Who it is for</h2>
+        <div className="clean-grid">
+          <article className="clean-card"><h3>Tourism boards and destinations</h3><p>Keynotes and workshops on working with Travelpreneurs and turning attention into bookings.</p></article>
+          <article className="clean-card"><h3>Conferences and summits</h3><p>Keynotes, panels and fireside conversations for travel, creator economy and innovation audiences.</p></article>
+          <article className="clean-card"><h3>Podcasts and media</h3><p>Interviews on the Travelpreneur Economy, building Tourifique and ZaNiheza, and AI in travel.</p></article>
+        </div>
+        <h2>Formats</h2>
+        <p>Keynote, panel, fireside chat, workshop, podcast interview and virtual session. Every talk is tailored to the audience and the outcome you need.</p>
+        <h2>Selected stages</h2>
+        <div className="clean-grid">
+          {STAGES.map(([name, note]) => (
+            <article className="clean-card" key={name}><h3>{name}</h3><p>{note}</p>{name === 'Phocuswright' && <p><a href="https://www.phocuswright.com" target="_blank" rel="noreferrer">Phocuswright scholarship recipient</a></p>}</article>
+          ))}
+        </div>
+        <h2>What organizers say</h2>
+        <div className="testimonial-circles">
+          {list.map((t) => { const name = t.name || ''; const quote = t.quote || t.text || t.body || ''; const avatar = t.avatar || t.image || t.photo || `/avatars/${name.split(' ')[0].toLowerCase()}.jpg`; return (
+            <figure className="testimonial-circle" key={name}>
+              <span className="testimonial-circle__avatar"><img src={avatar} alt="" loading="lazy" /></span>
+              <blockquote>{quote}</blockquote>
+              <figcaption>{name}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+      <section className="clean-section clean-wrap" id="invite">
+        <h2>Invite Charles to speak</h2>
+        <p>Tell us about the event, audience and date. Prefer email? <a href="mailto:hello@shimacharles.ca">hello@shimacharles.ca</a></p>
+        <BookingForm kind="speaking" />
+        <p className="form-privacy">We use your details only to reply to this enquiry. See the <Link to="/privacy">privacy page</Link>.</p>
+      </section>
+    </>
+  )
+}
+export function Coaching() {
+  return (
+    <>
+      <Seo title="Coaching for aspiring Travelpreneurs" description="Coaching for aspiring Travelpreneurs: start with the free guide, then build a clear travel offer and a route to revenue with Charles Shima." />
+      <PageHero title="Coaching for aspiring Travelpreneurs" intro="You love travel and you have knowledge people will pay for. Coaching helps you turn that into a clear offer, an audience and a business." />
+      <section className="clean-section clean-wrap" id="guide">
+        <h2>Step 1: get the free guide</h2>
+        <p>Start here. The Travelpreneur guide walks through the first decisions: your niche, your offer and your first route to revenue.</p>
+        <GuideForm />
+        <p className="form-privacy">We use your email only to send the guide and related notes. See the <Link to="/privacy">privacy page</Link>.</p>
+      </section>
+      <Paths />
+      <Offers showHead={false} />
+      <Steps />
+      <section className="clean-section clean-wrap" id="request">
+        <h2>Request coaching</h2>
+        <p>Tell Charles where you are and what you want to build. Prefer email? <a href="mailto:hello@shimacharles.ca">hello@shimacharles.ca</a></p>
+        <BookingForm kind="coaching" />
+        <p className="form-privacy">We use your details only to reply to this enquiry. See the <Link to="/privacy">privacy page</Link>.</p>
+      </section>
+      <Newsletter />
+      <ConnectBand />
+    </>
+  )
+}
+export function Privacy() {
+  return (
+    <>
+      <Seo title="Privacy" description="How shimacharles.ca handles form enquiries, guide sign-ups and email. Contact hello@shimacharles.ca." />
+      <PageHero title="Privacy" intro="Plain language, no surprises." />
+      <section className="clean-section clean-wrap">
+        <h2>What we collect</h2>
+        <p>When you send a speaking or coaching enquiry, or request the free guide, we collect the details you enter, such as your name, email and message. That information is stored with our form and email providers so Charles can reply.</p>
+        <h2>How it is used</h2>
+        <p>Enquiry details are used only to respond to you. Guide sign-ups receive the guide and occasional related notes; you can unsubscribe at any time. We do not sell personal information.</p>
+        <h2>Analytics and cookies</h2>
+        <p>The site may use privacy-respecting analytics to understand which pages are useful. Admin pages are private and are not indexed.</p>
+        <h2>Your choices</h2>
+        <p>To ask what we hold, correct it or delete it, email <a href="mailto:hello@shimacharles.ca">hello@shimacharles.ca</a>.</p>
+      </section>
+      <ConnectBand />
+    </>
+  )
+}
+export function BlogIndex() {
+  return (
+    <>
+      <Seo title="Writing" description="Writing by Charles Shima on the Travelpreneur Economy, travel commerce and AI in travel." />
+      <PageHero title="Writing" intro="Perspectives on the Travelpreneur Economy, travel commerce and building in travel." />
+      <PressList />
+      <section className="clean-section clean-wrap"><p><Link className="clean-cta clean-cta--light" to="/perspectives">Back to Perspectives</Link></p></section>
+      <Newsletter />
+      <ConnectBand />
     </>
   )
 }

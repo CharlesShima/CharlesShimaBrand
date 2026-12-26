@@ -115,7 +115,7 @@ export function Perspectives() {
     <>
       <Seo title="Perspectives" description="Interviews, press features and articles by and about Charles Shima, founder of Tourifique." />
       <PageHero title="Perspectives" intro="Interviews, features and things I've written." />
-      <section className="clean-section clean-wrap"><h2>Press and interviews</h2><p>Features, podcasts and conversations, including PhocusWire and Travel Trends. Use the listen links on each feature.</p><p><Link className="clean-cta clean-cta--light" to="/blog">Read the writing</Link></p></section><PressList showHead={false} />
+      <section className="clean-section clean-wrap"><ShopifyCard /><h2>Press and interviews</h2><p>Features, podcasts and conversations, including PhocusWire and Travel Trends. Use the listen links on each feature.</p><p><Link className="clean-cta clean-cta--light" to="/blog">Read the writing</Link></p></section><PressList showHead={false} />
       <Newsletter />
     </>
   )
@@ -251,7 +251,7 @@ export function BlogIndex() {
     <>
       <Seo title="Writing" description="Writing by Charles Shima on the Travelpreneur Economy, travel commerce and AI in travel." />
       <PageHero title="Writing" intro="Perspectives on the Travelpreneur Economy, travel commerce and building in travel." />
-      <PressList />
+      <section className="clean-section clean-wrap"><ShopifyCard /></section><PressList />
       <section className="clean-section clean-wrap"><p><Link className="clean-cta clean-cta--light" to="/perspectives">Back to Perspectives</Link></p></section>
       <Newsletter />
       <ConnectBand />
@@ -260,3 +260,4 @@ export function BlogIndex() {
 }
 import Testimonials from '../components/Testimonials'
 import {createPortal} from 'react-dom'
+import ShopifyCard from '../components/ShopifyCard'

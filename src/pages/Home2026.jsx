@@ -238,8 +238,8 @@ function TestimonialCarousel() {
               >
                 
                 
-                  <p className="rx-quote">{quote.text}</p><details className="rx-details"><summary className="rx-readmore">Read more</summary><blockquote>{quote.text}</blockquote></details><footer><QuoteAvatar quote={quote} />
-                  <footer><QuoteAvatar quote={quote} /><span><strong>{quote.name}</strong><small>{quote.role}</small></span>
+                  
+                  <p className="rx-quote">{quote.text}</p><details className="rx-details"><summary>Read more</summary><p>{quote.text}</p></details>>{quote.text}</p></details>>{quote.text}</p></details>>{quote.text}</p></details><footer><QuoteAvatar quote={quote} /><span><strong>{quote.name}</strong><small>{quote.role}</small></span>
                 </footer>
               </blockquote>
             ))}

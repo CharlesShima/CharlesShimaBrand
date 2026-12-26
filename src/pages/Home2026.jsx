@@ -236,7 +236,7 @@ function TestimonialCarousel() {
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${displayedQuotes.length}`}
               >
-                <p className="rx-quote">“{quote.text}”</p><button type="button" className="rx-readmore" onClick={()=>setOpenQuote(quote)}>Read more</button>{openQuote===quote&&createPortal(<div className="rx-overlay open" onClick={()=>setOpenQuote(null)}><div className="rx-sheet" role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()}><button type="button" className="rx-close" aria-label="Close" onClick={()=>setOpenQuote(null)}>×</button><h3>{quote.name}</h3><blockquote>{quote.text}</blockquote><div className="rx-tfoot"><QuoteAvatar quote={quote}/><span><strong>{quote.name}</strong><small>{quote.role}</small></span></div></div></div>
+                <p className="rx-quote">“{quote.text}”</p><button type="button" className="rx-readmore" onClick={()=>setOpenQuote(quote)}>Read more</button>{openQuote&&openQuote.name===quote.name&&createPortal(<div className="rx-overlay open" onClick={()=>setOpenQuote(null)}><div className="rx-sheet" role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()}><button type="button" className="rx-close" aria-label="Close" onClick={()=>setOpenQuote(null)}>×</button><h3>{quote.name}</h3><blockquote>{quote.text}</blockquote><div className="rx-tfoot"><QuoteAvatar quote={quote}/><span><strong>{quote.name}</strong><small>{quote.role}</small></span></div></div></div>
                 <footer>
                   <QuoteAvatar quote={quote} />
                   <span><strong>{quote.name}</strong><small>{quote.role}</small></span>

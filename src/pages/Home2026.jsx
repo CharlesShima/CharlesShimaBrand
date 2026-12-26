@@ -237,9 +237,9 @@ function TestimonialCarousel() {
                 aria-label={`${index + 1} of ${displayedQuotes.length}`}
               >
                 
-                <p className="rx-quote">{quote.text}</p><button type="button" className="rx-readmore" onClick={() => setOpenQuote(quote)}>Read more</button>{openQuote && openQuote.name === quote.name && createPortal(<div className="rx-overlay open" onClick={() => setOpenQuote(null)}><div className="rx-sheet" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}><button type="button" className="rx-close" aria-label="Close" onClick={() => setOpenQuote(null)}>Close</button><h3>{quote.name}</h3><blockquote>{quote.text}</blockquote></div></div>, document.body)}<footer>
-                  <footer><QuoteAvatar quote={quote} />
-                  <span><strong>{quote.name}</strong><small>{quote.role}</small></span>
+                
+                  <p className="rx-quote">{quote.text}</p><details className="rx-details"><summary className="rx-readmore">Read more</summary><blockquote>{quote.text}</blockquote></details><footer><QuoteAvatar quote={quote} />
+                  <footer><QuoteAvatar quote={quote} /><span><strong>{quote.name}</strong><small>{quote.role}</small></span>
                 </footer>
               </blockquote>
             ))}

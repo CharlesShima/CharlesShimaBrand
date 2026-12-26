@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom'
+import { useState } from 'react'
 import Seo from '../components/Seo'
 import Faq from '../components/Faq'
 import { useContent } from '../lib/content';import { BookingForm, GuideForm, quotes } from './Home2026'
+import Pictogram from '../components/Pictogram'
+import { mergeTestimonialAvatars } from '../lib/testimonials'
 import {
   AboutBlock,
   ConnectBand,
@@ -98,10 +101,10 @@ export function Ventures() {
     <>
       <Seo
         title="Ventures: Tourifique and ZaNiheza"
-        description="Tourifique connects travelers, Travelpreneurs and operators through short-form travel reels. ZaNiheza is a travel tour company for immersive and cultural experiences in Rwanda."
+        description="Tourifique is software helping Travelpreneurs and Experience Providers build, grow and scale online travel businesses with reels. ZaNiheza is a social planning app for real-life hangouts. Life happens together."
       />
       <PageHero title="What I'm building" intro="The companies behind the advice." tone="emerald" />
-      <VenturesBlock showHead={false} /><section className="clean-section clean-wrap"><h2>Built in public, built to last</h2><div className="clean-grid"><article className="clean-card"><h3>Tourifique</h3><p>A travel commerce platform helping Travelpreneurs sell trips and experiences with clear offers and trusted booking.</p><p><a href="https://tourifique.com" target="_blank" rel="noreferrer">Visit Tourifique</a></p></article><article className="clean-card"><h3>ZaNiheza</h3><p>Storytelling and destination work that turns attention into visits, partnerships and revenue for places and the people who host them.</p></article></div></section><ConnectBand />
+      <VenturesBlock showHead={false} /><ConnectBand />
     </>
   )
 }
@@ -138,45 +141,46 @@ const STAGES = [
   ['Phocuswright', 'Scholarship recipient. Travel technology, distribution and where commerce is heading.'],
   ['Founder Games', 'Founder lessons from building Tourifique and ZaNiheza in public.'],
 ]
-const TESTIMONIAL_NAMES = ['Maurice', 'Juan', 'Genevieve', 'Franiece']; const UNUSED_TESTIMONIALS = [
-  ['Maurice', '/avatars/maurice.jpg', ''],
-  ['Juan', '/avatars/juan.jpg', ''],
-  ['Genevieve', '/avatars/genevieve.jpg', ''],
-  ['Franiece', '/avatars/franiece.jpg', ''],
-]
-export function SpeakingExtras() { const { testimonials = [] } = useContent(); const shown = testimonials.filter((t) => /Maurice|Juan|Genevieve|Franiece/i.test(t.name || '')).slice(0, 4); const list = shown.length ? shown : [...quotes.map((q) => ({ name: q.name, quote: q.quote, role: q.role, avatar: q.avatar })), { name: 'Franiece', quote: '', role: '', avatar: '/avatars/franiece.jpg' } ]
+export function SpeakingExtras() {
+  const { testimonials: cmsTestimonials = [] } = useContent()
+  const displayedQuotes = mergeTestimonialAvatars(quotes, cmsTestimonials)
   return (
     <>
       <section className="clean-section clean-wrap">
         <h2>Speaking topics</h2>
         <div className="clean-grid">
-          <article className="clean-card"><h3>The Travelpreneur Economy</h3><p>How independent travel founders, guides and storytellers are becoming a real economic force, and what destinations should do about it.</p></article>
-          <article className="clean-card"><h3>Travel Commerce</h3><p>How travel is discovered, booked and sold now: offers, distribution, trust and the economics behind the trip.</p></article>
-          <article className="clean-card"><h3>AI in travel</h3><p>A grounded look at AI for destinations, operators and Travelpreneurs, beyond the hype.</p></article>
+          <article className="clean-card"><Pictogram kind="topic" /><h3>The Travelpreneur Economy</h3><p>How independent travel founders, guides and storytellers are becoming a real economic force, and what destinations should do about it.</p></article>
+          <article className="clean-card"><Pictogram kind="topic" /><h3>Travel Commerce</h3><p>How travel is discovered, booked and sold now: offers, distribution, trust and the economics behind the trip.</p></article>
+          <article className="clean-card"><Pictogram kind="topic" /><h3>AI in travel</h3><p>A grounded look at AI for destinations and Travelpreneurs, beyond the hype.</p></article>
         </div>
         <h2>Who it is for</h2>
         <div className="clean-grid">
-          <article className="clean-card"><h3>Tourism boards and destinations</h3><p>Keynotes and workshops on working with Travelpreneurs and turning attention into bookings.</p></article>
-          <article className="clean-card"><h3>Conferences and summits</h3><p>Keynotes, panels and fireside conversations for travel, creator economy and innovation audiences.</p></article>
-          <article className="clean-card"><h3>Podcasts and media</h3><p>Interviews on the Travelpreneur Economy, building Tourifique and ZaNiheza, and AI in travel.</p></article>
+          <article className="clean-card"><Pictogram kind="speaking" /><h3>Tourism boards and destinations</h3><p>Keynotes and workshops on working with Travelpreneurs and turning attention into bookings.</p></article>
+          <article className="clean-card"><Pictogram kind="speaking" /><h3>Conferences and summits</h3><p>Keynotes, panels and fireside conversations for travel, creator economy and innovation audiences.</p></article>
+          <article className="clean-card"><Pictogram kind="speaking" /><h3>Podcasts and media</h3><p>Interviews on the Travelpreneur Economy, building Tourifique and ZaNiheza, and AI in travel.</p></article>
         </div>
         <h2>Formats</h2>
-        <p>Keynote, panel, fireside chat, workshop, podcast interview and virtual session. Every talk is tailored to the audience and the outcome you need.</p>
+        <div className="clean-grid">
+          {['Keynote', 'Panel', 'Fireside chat', 'Workshop', 'Podcast interview', 'Virtual session'].map((format) => (
+            <article className="clean-card speaking-format" key={format}><Pictogram kind="format" /><h3>{format}</h3></article>
+          ))}
+        </div>
+        <p>Every talk is tailored to the audience and the outcome you need.</p>
         <h2>Selected stages</h2>
         <div className="clean-grid">
           {STAGES.map(([name, note]) => (
-            <article className="clean-card" key={name}><h3>{name}</h3><p>{note}</p>{name === 'Phocuswright' && <p><a href="https://www.phocuswright.com" target="_blank" rel="noreferrer">Phocuswright scholarship recipient</a></p>}</article>
+            <article className="clean-card" key={name}><Pictogram kind="stage" /><h3>{name}</h3><p>{note}</p>{name === 'Phocuswright' && <p><a href="https://www.phocuswright.com" target="_blank" rel="noreferrer">Phocuswright scholarship recipient</a></p>}</article>
           ))}
         </div>
         <h2>What organizers say</h2>
         <div className="testimonial-circles">
-          {list.map((t) => { const name = t.name || ''; const quote = t.quote || t.text || t.body || ''; const avatar = t.avatar || t.image || t.photo || `/avatars/${name.split(' ')[0].toLowerCase()}.jpg`; return (
-            <figure className="testimonial-circle" key={name}>
-              <span className="testimonial-circle__avatar"><img src={avatar} alt="" loading="lazy" /></span>
-              <blockquote>{quote}</blockquote>
-              <figcaption>{name}</figcaption>
+          {displayedQuotes.map((t) => (
+            <figure className="testimonial-circle" key={t.name}>
+              <TestimonialAvatar testimonial={t} />
+              <blockquote>{t.text}</blockquote>
+              <figcaption><strong>{t.name}</strong><span>{t.role}</span></figcaption>
             </figure>
-          );})}
+          ))}
         </div>
       </section>
       <section className="clean-section clean-wrap" id="invite">
@@ -188,6 +192,15 @@ export function SpeakingExtras() { const { testimonials = [] } = useContent(); c
     </>
   )
 }
+
+function TestimonialAvatar({ testimonial }) {
+  const [imageFailed, setImageFailed] = useState(false)
+  if (testimonial.avatar && !imageFailed) {
+    return <span className="testimonial-circle__avatar"><img src={testimonial.avatar} alt="" loading="lazy" onError={() => setImageFailed(true)} /></span>
+  }
+  return <span className="testimonial-circle__avatar" aria-hidden="true">{testimonial.initials || testimonial.name.split(' ').map((part) => part[0]).join('')}</span>
+}
+
 export function Coaching() {
   return (
     <>

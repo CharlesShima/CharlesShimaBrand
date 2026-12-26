@@ -54,7 +54,7 @@ export const defaultSettings = {
   aboutTitle: 'A life across borders',
   aboutQuote: '', // optional pull quote on the About page
   aboutBody:
-    "I was born in Kinshasa, in the Democratic Republic of Congo, and raised in Rwanda. I lost my mother when I was 9 and my father when I was 13. In 1994, at 16, I fled Rwanda. At 19, I arrived in Canada with no money.\n\nIn Canada I built a career at RBC, CMHC and BC Housing.\n\nToday I'm building Tourifique, which connects travelers, Travelpreneurs™ and Operators through short-form travel reels, and ZaNiheza, a travel tour company for immersive and cultural experiences in Rwanda. I speak at events including Web Summit Vancouver, Black Travel Expo and Phocuswright, on the Travelpreneur™ Economy, AI in travel, and Rwanda beyond safari.\n\nMy focus is simple: helping aspiring Travelpreneurs turn what they know into income, beyond brand deals. My work has been featured by BIPOC Foundation and Black Business Magazine.",
+    "I was born in Kinshasa, in the Democratic Republic of Congo, and raised in Rwanda. I lost my mother when I was 9 and my father when I was 13. In 1994, at 16, I fled Rwanda. At 19, I arrived in Canada with no money.\n\nIn Canada I built a career at RBC, CMHC and BC Housing.\n\nToday I'm building Tourifique, software helping Travelpreneurs and Experience Providers build, grow and scale online travel businesses with reels, and ZaNiheza, a social planning app for real-life hangouts. I speak at events including Web Summit Vancouver, Black Travel Expo and Phocuswright, on the Travelpreneur™ Economy, AI in travel, and Rwanda beyond safari.\n\nMy focus is simple: helping aspiring Travelpreneurs turn what they know into income, beyond brand deals. My work has been featured by BIPOC Foundation and Black Business Magazine.",
 
   // Speaking
   speakingTopics:
@@ -92,7 +92,7 @@ export const defaultContributions = [
     id: 'c1',
     title: 'Build with Tourifique',
     summary:
-      'Tourifique connects travelers, Travelpreneurs and Operators through short-form travel reels — discover through video, book the experience behind it, and let creators earn from their knowledge.',
+    'Software helping Travelpreneurs and Experience Providers build, grow and scale online travel businesses with reels.',
     link_url: 'https://tourifique.com',
     image_url: null,
     sort_order: 1,
@@ -196,10 +196,10 @@ export const defaultVentures = [
     id: 'v1',
     name: 'Tourifique',
     role: 'Founder and chief storyteller',
-    tagline: 'Where creators earn and travelers book.',
+    tagline: 'Build, grow and scale online travel businesses with reels.',
     description:
-      'Tourifique connects travelers, Travelpreneurs and Operators through short-form travel reels — discover through video, book the experience behind it, and let creators earn from their knowledge.',
-    image_url: '/images/founder-games-tourifique.webp',
+      'Software for Travelpreneurs and Experience Providers.',
+    image_url: '/images/Mascot.svg',
     link_url: 'https://tourifique.com',
     sort_order: 1,
   },
@@ -207,10 +207,10 @@ export const defaultVentures = [
     id: 'v2',
     name: 'ZaNiheza',
     role: 'Founder',
-    tagline: 'A travel tour company for immersive & cultural experiences in Rwanda.',
+    tagline: 'Life happens together.',
     description:
-      'Rwanda through its people — bespoke, local-led experiences above and beyond safari and wildlife, with the curators who live the culture.',
-    image_url: null,
+      'A social planning app for real-life hangouts.',
+    image_url: '/images/zaniheza-logo-standard-profile.png',
     link_url: 'https://zaniheza.com',
     sort_order: 2,
   },
@@ -249,7 +249,7 @@ export const defaultPress = [
 export const defaultBookingTypes = [
   { id: 'b1', name: 'Speaking invitation', duration: 'Event', description: 'Keynotes, panels and workshops on the Travelpreneur™ Economy, AI in travel, and Rwanda beyond safari.', sort_order: 1 },
   { id: 'b2', name: 'Coaching & mentorship session', duration: '60 min', description: 'For aspiring Travelpreneurs working from first offer to first income.', sort_order: 2 },
-  { id: 'b5', name: 'Build with Tourifique', duration: '30 min', description: 'For creators and Operators who want to share and sell travel experiences through Tourifique.', sort_order: 3 },
+  { id: 'b5', name: 'Build with Tourifique', duration: '30 min', description: 'For Travelpreneurs and Experience Providers building online travel businesses with reels.', sort_order: 3 },
   { id: 'b6', name: 'Storytelling & AI for creators', duration: '45 min', description: 'Reels that turn viewers into bookers, and AI that does the repetitive work.', sort_order: 4 },
 ]
 

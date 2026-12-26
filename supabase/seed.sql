@@ -6,7 +6,7 @@ where key = 'main' and data = '{}'::jsonb;
 
 insert into public.contributions (title, summary, link_url, image_url, sort_order)
 select * from (values
-  ('Build with Tourifique', 'Tourifique connects Travellers, Travelpreneurs and Suppliers through short-form travel reels — discover through video, book the experience behind it, and let creators earn from their knowledge.', 'https://tourifique.com', null, 1),
+  ('Build with Tourifique', 'Software helping Travelpreneurs and Experience Providers build, grow and scale online travel businesses with reels.', 'https://tourifique.com', null, 1),
   ('Storytelling & content', 'Short-form video stories that turn viewers into bookers. Not just pretty reels — stories that sell the experience behind them.', null, null, 2),
   ('AI for travel creators', 'Use AI for four concrete jobs: scripting, repurposing one reel into a guide, itinerary or e-guide, following up on enquiries, and destination research. Plus: TikTok as a travel agent, and how AI is changing the way people find and book trips.', null, null, 3),
   ('Speaking', 'Keynotes, panels and workshops on the Travelpreneur™ Economy, AI in travel, and Rwanda beyond safari.', '/speaking', null, 4),
@@ -26,8 +26,8 @@ where not exists (select 1 from public.speaking);
 
 insert into public.ventures (name, role, tagline, description, image_url, link_url, sort_order)
 select * from (values
-  ('Tourifique', 'Founder and chief storyteller', 'Where creators earn and travellers book.', 'Tourifique connects Travellers, Travelpreneurs and Suppliers through short-form travel reels — discover through video, book the experience behind it, and let creators earn from their knowledge.', '/images/founder-games-tourifique.webp', 'https://tourifique.com', 1),
-  ('ZaNiheza', 'Founder', 'A travel tour company for immersive & cultural experiences in Rwanda.', 'Rwanda through its people — bespoke, local-led experiences above and beyond safari and wildlife, with the curators who live the culture.', null, 'https://zaniheza.com', 2)
+  ('Tourifique', 'Founder and chief storyteller', 'Build, grow and scale online travel businesses with reels.', 'Software for Travelpreneurs and Experience Providers.', '/images/Mascot.svg', 'https://tourifique.com', 1),
+  ('ZaNiheza', 'Founder', 'Life happens together.', 'A social planning app for real-life hangouts.', '/images/zaniheza-logo-standard-profile.png', 'https://zaniheza.com', 2)
 ) v(name, role, tagline, description, image_url, link_url, sort_order)
 where not exists (select 1 from public.ventures);
 

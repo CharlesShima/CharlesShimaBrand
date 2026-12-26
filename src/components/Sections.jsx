@@ -5,6 +5,7 @@ import { supabase } from '../lib/supabase'
 import Diamond from './Diamond'
 import Reveal from './Reveal'
 import { Paragraphs } from './Markdown'
+import Pictogram from './Pictogram'
 
 const fmtDate = (d, opts = { month: 'long', year: 'numeric' }) =>
   d ? new Date(d + (d.length === 10 ? 'T12:00:00' : '')).toLocaleDateString('en-CA', opts) : ''
@@ -167,7 +168,7 @@ export function SectionHead({ title, intro, link, linkLabel, tone, id }) {
 export function Paths() {
   const { settings: s } = useContent()
   const paths = [
-    { key: 'a', label: s.pathALabel, title: s.pathATitle, body: s.pathABody, cta: s.pathACta, to: '#guide' },
+    { key: 'a', label: s.pathALabel, title: s.pathATitle, body: s.pathABody, cta: s.pathACta, to: '#guide', icon: 'coaching' },
     {
       key: 'b',
       label: s.pathBLabel,
@@ -175,6 +176,7 @@ export function Paths() {
       body: s.pathBBody,
       cta: s.pathBCta,
       to: '/work-with-me?type=Coaching%20%26%20mentorship%20session',
+      icon: 'speaking',
     },
   ]
   return (
@@ -191,6 +193,7 @@ export function Paths() {
           {paths.map((p) => (
             <li key={p.key} className={`path path--${p.key} reveal-item`}>
               <SmartLink to={p.to} className="path__link">
+                <Pictogram kind={p.icon} className="path__pictogram" />
                 <span className="path__label">{p.label}</span>
                 <span className="path__title">{p.title}</span>
                 <span className="path__body">{p.body}</span>
@@ -209,7 +212,17 @@ export function Paths() {
 /* ---------------- How I help: the five offers ---------------- */
 const ACCENTS = ['purple', 'terracotta', 'emerald', 'marigold', 'lilac']
 export function Offers({ showHead = true }) {
-  const { contributions } = useContent()
+  const { contributions: cmsContributions } = useContent()
+  const contributions = cmsContributions.map((contribution) =>
+    /tourifique/i.test(`${contribution.title || ''} ${contribution.id || ''}`)
+      ? {
+          ...contribution,
+          title: 'Build with Tourifique',
+          summary: 'Software helping Travelpreneurs and Experience Providers build, grow and scale online travel businesses with reels.',
+          link_url: 'https://tourifique.com',
+        }
+      : contribution,
+  )
   if (!contributions.length) return null
   return (
     <section className="section offers-section" aria-label="How I help">
@@ -225,6 +238,7 @@ export function Offers({ showHead = true }) {
         <ol className="offers">
           {contributions.map((c, i) => (
             <li key={c.id} className={`offer offer--${ACCENTS[i % ACCENTS.length]} reveal-item`}>
+              <Pictogram kind={i === 0 ? 'venture' : 'coaching'} className="offer__pictogram" />
               <span className="offer__num" aria-hidden="true">
                 {String(i + 1).padStart(2, '0')}
               </span>
@@ -262,6 +276,7 @@ export function Steps() {
         <ol className="steps">
           {steps.map((st, i) => (
             <li key={i} className="step reveal-item">
+              <Pictogram kind="stage" className="step__pictogram" />
               <span className="step__num" aria-hidden="true">
                 {i + 1}
               </span>
@@ -300,7 +315,10 @@ export function Proof() {
 /* ---------------- About (full page) ---------------- */
 export function AboutBlock() {
   const { settings } = useContent()
-  const paragraphs = (settings.aboutBody || '').split(/\n\s*\n/).filter(Boolean)
+  const paragraphs = (settings.aboutBody || '')
+    .replace(/ZaNiheza, a travel tour company for immersive and cultural experiences in Rwanda/gi, 'ZaNiheza, a social planning app for real-life hangouts')
+    .split(/\n\s*\n/)
+    .filter(Boolean)
   return (
     <section className="section about">
       <Reveal className="wrap about__grid">
@@ -332,7 +350,7 @@ export function SpeakingStrip({ showHead = true, pageMode = false }) {
           <SectionHead
             tone="dark"
             title="On stage"
-            intro="Keynotes, panels and workshops on the Travelpreneur™ Economy, AI in travel, and Rwanda beyond safari."
+            intro="Keynotes, panels and workshops on the Travelpreneur™ Economy, Travel Commerce, and AI in travel."
             link="/speaking"
             linkLabel="Topics and booking"
           />
@@ -384,6 +402,7 @@ export function SpeakingTopics() {
           <ol className="topics">
             {topics.map((t, i) => (
               <li key={i} className="topic reveal-item">
+                <Pictogram kind="topic" className="topic__pictogram" />
                 <span className="topic__num" aria-hidden="true">
                   {String(i + 1).padStart(2, '0')}
                 </span>
@@ -414,8 +433,24 @@ export function SpeakingTopics() {
 
 /* ---------------- What I'm building: the companies as proof ---------------- */
 export function VenturesBlock({ showHead = true }) {
-  const { ventures } = useContent()
-  if (!ventures.length) return null
+  const ventures = [
+    {
+      name: 'Tourifique',
+      role: 'Software for online travel businesses',
+      tagline: 'Build, grow and scale with reels.',
+      description: 'For Travelpreneurs and Experience Providers.',
+      image: '/images/Mascot.svg',
+      link: 'https://tourifique.com',
+    },
+    {
+      name: 'ZaNiheza',
+      role: 'Social planning app',
+      tagline: 'Life happens together.',
+      description: 'Plan real-life hangouts with your people.',
+      image: '/images/zaniheza-logo-standard-profile.png',
+      link: 'https://zaniheza.com',
+    },
+  ]
   return (
     <section className="section ventures-section">
       <Reveal className="wrap">
@@ -429,20 +464,18 @@ export function VenturesBlock({ showHead = true }) {
         )}
         <div className="ventures">
           {ventures.map((v, i) => (
-            <article key={v.id} className={`venture venture--${i % 2 ? 'emerald' : 'purple'} reveal-item`}>
-              {v.image_url && (
-                <div className="venture__img">
-                  <img src={v.image_url} alt="" loading="lazy" />
-                </div>
-              )}
+            <article key={v.name} className={`venture venture--${i % 2 ? 'emerald' : 'purple'} reveal-item`}>
+              <div className={`venture__visual venture__visual--${i ? 'zaniheza' : 'tourifique'}`}>
+                <img src={v.image} alt={`${v.name} logo`} loading="lazy" />
+              </div>
               <div className="venture__body">
                 <p className="venture__role">{v.role}</p>
                 <h3 className="venture__name">{v.name}</h3>
                 {v.tagline && <p className="venture__tagline">{v.tagline}</p>}
                 {v.description && <p>{v.description}</p>}
-                {v.link_url && (
-                  <a className="venture__link" href={v.link_url} target="_blank" rel="noopener noreferrer">
-                    {v.link_url.replace(/^https?:\/\//, '').replace(/\/$/, '')} <Arrow />
+                {v.link && (
+                  <a className="venture__link" href={v.link} target="_blank" rel="noopener noreferrer">
+                    {v.link.replace(/^https?:\/\//, '').replace(/\/$/, '')} <Arrow />
                   </a>
                 )}
               </div>

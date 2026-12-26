@@ -9,7 +9,15 @@ import { supabase } from '../lib/supabase'
 const empty = { name: '', email: '', phone: '', organisation: '', preferred_date: '', preferred_time: '', message: '' }
 
 export default function WorkWithMe() {
-  const { settings, bookingTypes } = useContent()
+  const { settings, bookingTypes: cmsBookingTypes } = useContent()
+  const bookingTypes = cmsBookingTypes.map((bookingType) =>
+    /tourifique/i.test(bookingType.name || '')
+      ? {
+          ...bookingType,
+          description: 'For Travelpreneurs and Experience Providers building online travel businesses with reels.',
+        }
+      : bookingType,
+  )
   const [params] = useSearchParams()
   const initialType = params.get('type') || bookingTypes[0]?.name || ''
   const [type, setType] = useState(initialType)

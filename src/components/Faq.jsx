@@ -28,11 +28,11 @@ export const FAQS = [
   },
   {
     q: 'What is Tourifique?',
-    a: 'Tourifique connects Travellers, Travelpreneurs and Suppliers through short-form travel reels: people discover through video, book the experience behind it, and creators earn from their knowledge. Website: tourifique.com.',
+    a: 'Tourifique is software helping Travelpreneurs and Experience Providers build, grow and scale online travel businesses with reels. Website: tourifique.com.',
   },
   {
     q: 'What is ZaNiheza?',
-    a: 'ZaNiheza is a travel tour company for immersive and cultural experiences in Rwanda, founded by Charles Shima. Website: zaniheza.com.',
+    a: 'ZaNiheza is a social planning app for real-life hangouts. Life happens together. Website: zaniheza.com.',
   },
   {
     q: 'What does Charles Shima speak about, and how do I book him?',

@@ -1,7 +1,6 @@
 import { writeFileSync, mkdirSync } from 'node:fs'
 mkdirSync('public/images', { recursive: true })
 const people = [
-  ['testimonial-maurice-foley.jpg', ['https://travelnoire.com/meet-maurice-foley-founder-of-the-black-travel-expo']],
   ['testimonial-juan-sanchez.jpg', ['https://theorg.com/org/procolombia/person/juan-sebastian-sanchez-chica']],
   ['testimonial-genevieve-white.jpg', ['https://campioncopy.com/']],
 ]

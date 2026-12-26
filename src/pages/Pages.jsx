@@ -79,11 +79,11 @@ export function Speaking() {
     <>
       <Seo
         title="Book Charles Shima as a speaker"
-        description="Keynotes, panels and workshops on the Travelpreneur™ Economy, AI in travel and TikTok as a travel agent, and Rwanda beyond safari. Web Summit Vancouver, Black Travel Expo, Phocuswright."
+        description="Keynotes, panels and workshops on the Travelpreneur™ Economy, Travel Commerce and Travel Commerce, and AI in travel. Web Summit Vancouver, Black Travel Expo, Phocuswright."
       />
       <PageHero
         title="Speaking"
-        intro="Keynotes, panels and workshops on the Travelpreneur™ Economy, AI in travel, and Rwanda beyond safari."
+        intro="Keynotes, panels and workshops on the Travelpreneur™ Economy, Travel Commerce, and AI in travel."
         tone="marigold"
       />
       <SpeakingTopics />      <SpeakingExtras />
@@ -98,11 +98,10 @@ export function Ventures() {
     <>
       <Seo
         title="Ventures: Tourifique and ZaNiheza"
-        description="Tourifique connects Travellers, Travelpreneurs and Suppliers through short-form travel reels. ZaNiheza is a travel tour company for immersive and cultural experiences in Rwanda."
+        description="Tourifique connects travelers, Travelpreneurs and operators through short-form travel reels. ZaNiheza is a travel tour company for immersive and cultural experiences in Rwanda."
       />
       <PageHero title="What I'm building" intro="The companies behind the advice." tone="emerald" />
-      <VenturesBlock showHead={false} />
-      <ConnectBand />
+      <VenturesBlock showHead={false} /><section className="clean-section clean-wrap"><h2>Built in public, built to last</h2><div className="clean-grid"><article className="clean-card"><h3>Tourifique</h3><p>A travel commerce platform helping Travelpreneurs sell trips and experiences with clear offers and trusted booking.</p><p><a href="https://tourifique.com" target="_blank" rel="noreferrer">Visit Tourifique</a></p></article><article className="clean-card"><h3>ZaNiheza</h3><p>Storytelling and destination work that turns attention into visits, partnerships and revenue for places and the people who host them.</p></article></div></section><ConnectBand />
     </>
   )
 }

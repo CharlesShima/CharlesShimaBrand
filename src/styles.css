@@ -2262,3 +2262,4 @@ img,video,iframe{max-width:100%}
 
 .site-header{position:sticky;top:0;z-index:9000;background:var(--paper)}
 .not-found{padding-inline:var(--gutter);box-sizing:border-box}
+.not-found{margin-inline:auto;width:min(760px,calc(100% - 2*var(--gutter)))}

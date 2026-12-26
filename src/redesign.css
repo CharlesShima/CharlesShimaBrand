@@ -97,3 +97,8 @@ main footer a,main footer p,main footer span,main footer strong{color:inherit!im
 .h26-testimonial .rx-quote{-webkit-line-clamp:4!important}
 .h26-testimonial .rx-readmore{margin-top:10px}
 header button[aria-label*="menu" i]{color:#fff!important}
+
+.testimonial-circle__avatar{order:3;flex:0 0 54px!important;align-self:flex-start;margin-top:auto}
+.testimonial-circle figcaption{order:4;margin-top:10px!important}
+.testimonial-circle blockquote{-webkit-line-clamp:4!important;flex:0 0 auto}
+.rx-overlay{z-index:9999!important}

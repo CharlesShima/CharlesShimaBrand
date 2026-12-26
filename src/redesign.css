@@ -104,3 +104,6 @@ header button[aria-label*="menu" i]{color:#fff!important}
 .rx-overlay{z-index:9999!important}
 
 .testimonial-circle blockquote,.h26-testimonial .rx-quote{font-size:1rem!important;line-height:1.55!important;max-height:6.2em}
+
+.testimonial-circle__avatar,.h26-avatar{width:54px!important;height:54px!important;aspect-ratio:1;flex:none!important}
+.testimonial-circle blockquote{max-height:none}

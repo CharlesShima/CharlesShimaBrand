@@ -7,7 +7,7 @@ export const defaultSettings = {
   siteName: 'Charles Shima',
   seoTitle: 'Charles Shima | Architect of the Travelpreneur™ Economy',
   seoDescription:
-    'Charles Shima, Architect of the Travelpreneur™ Economy, helps travel creators earn beyond brand deals. Founder of Tourifique. Global speaker on AI in travel.',
+    'Charles Shima, Architect of the Travelpreneur™ Economy, helps aspiring Travelpreneurs earn beyond brand deals. Founder of Tourifique. Global speaker on AI in travel.',
   ogImage: '/images/og-image.jpg',
 
   logoUrl: '/brand/logo-horizontal.png',
@@ -22,7 +22,7 @@ export const defaultSettings = {
   roles: 'Architect of the Travelpreneur™ Economy and global speaker',
   headline: 'Stop posting travel for free. Become a Travelpreneur™ — and get paid for what you know',
   intro:
-    'I help travel creators turn what they know into income — beyond brand deals. Founder of Tourifique. Global speaker on the creator economy, AI in travel, and Rwanda beyond safari.',
+    'I help aspiring Travelpreneurs turn what they know into income — beyond brand deals. Founder of Tourifique. Global speaker on the creator economy, AI in travel, and Rwanda beyond safari.',
   currentlyBuilding: 'Tourifique and ZaNiheza',
 
   // Proof
@@ -39,8 +39,8 @@ export const defaultSettings = {
   pathATitle: "Want to become a Travelpreneur™, but don't know how to start?",
   pathABody: 'Start here. Learn the model, pick your first offer, and launch it.',
   pathACta: 'Start with the free guide',
-  pathBLabel: 'Path B: Monetise',
-  pathBTitle: "Already a travel creator, but don't know how to monetise?",
+  pathBLabel: 'Path B: monetize',
+  pathBTitle: "Already a aspiring Travelpreneur, but don't know how to monetize?",
   pathBBody:
     'Earn beyond brand deals — webinars, coaching, e-guides, digital services, e-sims, and curated experiences. I am starting to build and test these five ways with creators.',
   pathBCta: 'Book a coaching session',
@@ -48,13 +48,13 @@ export const defaultSettings = {
   // How it works
   stepsTitle: 'How it works',
   steps:
-    'Package the knowledge | Choose one of the five income models.\nLet reels signal demand | Saves, shares and DMs show what travellers want before they book.\nUse AI for speed | Script, repurpose and reply faster. Your story and local expertise stay human; AI does the repetitive work.',
+    'Package the knowledge | Choose one of the five income models.\nLet reels signal demand | Saves, shares and DMs show what travelers want before they book.\nUse AI for speed | Script, repurpose and reply faster. Your story and local expertise stay human; AI does the repetitive work.',
 
   // About
   aboutTitle: 'A life across borders',
   aboutQuote: '', // optional pull quote on the About page
   aboutBody:
-    "I was born in Kinshasa, in the Democratic Republic of Congo, and raised in Rwanda. I lost my mother when I was 9 and my father when I was 13. In 1994, at 16, I fled Rwanda. At 19, I arrived in Canada with no money.\n\nIn Canada I built a career at RBC, CMHC and BC Housing.\n\nToday I'm building Tourifique, which connects Travellers, Travelpreneurs™ and Suppliers through short-form travel reels, and ZaNiheza, a travel tour company for immersive and cultural experiences in Rwanda. I speak at events including Web Summit Vancouver, Black Travel Expo and Phocuswright, on the Travelpreneur™ Economy, AI in travel, and Rwanda beyond safari.\n\nMy focus is simple: helping travel creators turn what they know into income, beyond brand deals. My work has been featured by BIPOC Foundation and Black Business Magazine.",
+    "I was born in Kinshasa, in the Democratic Republic of Congo, and raised in Rwanda. I lost my mother when I was 9 and my father when I was 13. In 1994, at 16, I fled Rwanda. At 19, I arrived in Canada with no money.\n\nIn Canada I built a career at RBC, CMHC and BC Housing.\n\nToday I'm building Tourifique, which connects travelers, Travelpreneurs™ and Operators through short-form travel reels, and ZaNiheza, a travel tour company for immersive and cultural experiences in Rwanda. I speak at events including Web Summit Vancouver, Black Travel Expo and Phocuswright, on the Travelpreneur™ Economy, AI in travel, and Rwanda beyond safari.\n\nMy focus is simple: helping aspiring Travelpreneurs turn what they know into income, beyond brand deals. My work has been featured by BIPOC Foundation and Black Business Magazine.",
 
   // Speaking
   speakingTopics:
@@ -66,7 +66,7 @@ export const defaultSettings = {
   // Newsletter
   newsletterTitle: 'The Travelpreneur Note',
   newsletterBody: 'One idea a week on earning from travel knowledge.',
-  guideTitle: '5 Ways Travel Creators Can Earn Beyond Brand Deals',
+  guideTitle: '5 Ways aspiring Travelpreneurs Can Earn Beyond Brand Deals',
   guideBody: 'Free with your email.',
 
   // Contact
@@ -92,7 +92,7 @@ export const defaultContributions = [
     id: 'c1',
     title: 'Build with Tourifique',
     summary:
-      'Tourifique connects Travellers, Travelpreneurs and Suppliers through short-form travel reels — discover through video, book the experience behind it, and let creators earn from their knowledge.',
+      'Tourifique connects travelers, Travelpreneurs and Operators through short-form travel reels — discover through video, book the experience behind it, and let creators earn from their knowledge.',
     link_url: 'https://tourifique.com',
     image_url: null,
     sort_order: 1,
@@ -108,7 +108,7 @@ export const defaultContributions = [
   },
   {
     id: 'c3',
-    title: 'AI for travel creators',
+    title: 'AI for aspiring Travelpreneurs',
     summary:
       'Use AI for four concrete jobs: scripting, repurposing one reel into a guide, itinerary or e-guide, following up on enquiries, and destination research. Plus: TikTok as a travel agent, and how AI is changing the way people find and book trips.',
     link_url: '',
@@ -126,7 +126,7 @@ export const defaultContributions = [
   {
     id: 'c5',
     title: 'Coaching & mentorship',
-    summary: 'Helping travel creators navigate their next chapter, from first offer to first income.',
+    summary: 'Helping aspiring Travelpreneurs navigate their next chapter, from first offer to first income.',
     link_url: '/work-with-me?type=Coaching%20%26%20mentorship%20session',
     image_url: null,
     sort_order: 5,
@@ -196,9 +196,9 @@ export const defaultVentures = [
     id: 'v1',
     name: 'Tourifique',
     role: 'Founder and chief storyteller',
-    tagline: 'Where creators earn and travellers book.',
+    tagline: 'Where creators earn and travelers book.',
     description:
-      'Tourifique connects Travellers, Travelpreneurs and Suppliers through short-form travel reels — discover through video, book the experience behind it, and let creators earn from their knowledge.',
+      'Tourifique connects travelers, Travelpreneurs and Operators through short-form travel reels — discover through video, book the experience behind it, and let creators earn from their knowledge.',
     image_url: '/images/founder-games-tourifique.webp',
     link_url: 'https://tourifique.com',
     sort_order: 1,
@@ -248,8 +248,8 @@ export const defaultPress = [
 
 export const defaultBookingTypes = [
   { id: 'b1', name: 'Speaking invitation', duration: 'Event', description: 'Keynotes, panels and workshops on the Travelpreneur™ Economy, AI in travel, and Rwanda beyond safari.', sort_order: 1 },
-  { id: 'b2', name: 'Coaching & mentorship session', duration: '60 min', description: 'For travel creators working from first offer to first income.', sort_order: 2 },
-  { id: 'b5', name: 'Build with Tourifique', duration: '30 min', description: 'For creators and suppliers who want to share and sell travel experiences through Tourifique.', sort_order: 3 },
+  { id: 'b2', name: 'Coaching & mentorship session', duration: '60 min', description: 'For aspiring Travelpreneurs working from first offer to first income.', sort_order: 2 },
+  { id: 'b5', name: 'Build with Tourifique', duration: '30 min', description: 'For creators and Operators who want to share and sell travel experiences through Tourifique.', sort_order: 3 },
   { id: 'b6', name: 'Storytelling & AI for creators', duration: '45 min', description: 'Reels that turn viewers into bookers, and AI that does the repetitive work.', sort_order: 4 },
 ]
 

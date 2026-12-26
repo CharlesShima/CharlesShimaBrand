@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo'
 import Faq from '../components/Faq'
-import { useContent } from '../lib/content';import { BookingForm, GuideForm } from './Home2026'
+import { useContent } from '../lib/content';import { BookingForm, GuideForm, quotes } from './Home2026'
 import {
   AboutBlock,
   ConnectBand,
@@ -144,7 +144,7 @@ const TESTIMONIAL_NAMES = ['Maurice', 'Juan', 'Genevieve', 'Franiece']; const UN
   ['Genevieve', '/avatars/genevieve.jpg', ''],
   ['Franiece', '/avatars/franiece.jpg', ''],
 ]
-export function SpeakingExtras() { const { testimonials = [] } = useContent(); const shown = testimonials.filter((t) => /Maurice|Juan|Genevieve|Franiece/i.test(t.name || '')).slice(0, 4); const list = shown.length ? shown : testimonials.slice(0, 4)
+export function SpeakingExtras() { const { testimonials = [] } = useContent(); const shown = testimonials.filter((t) => /Maurice|Juan|Genevieve|Franiece/i.test(t.name || '')).slice(0, 4); const list = shown.length ? shown : [...quotes.map((q) => ({ name: q.name, quote: q.quote, role: q.role, avatar: q.avatar })), { name: 'Franiece', quote: '', role: '', avatar: '/avatars/franiece.jpg' } ]
   return (
     <>
       <section className="clean-section clean-wrap">

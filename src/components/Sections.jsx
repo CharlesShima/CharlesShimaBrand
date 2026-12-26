@@ -576,7 +576,7 @@ export function PressList({ showHead = true, limitPosts }) {
         {showHead && (
           <SectionHead title="Featured by" intro="Interviews and features." link="/perspectives" linkLabel="All perspectives" />
         )}
-        {press.length > 0 && (
+        <ShopifyCard />{press.length > 0 && (
           <ul className="press">
             {press.map((p) => {
               const body = (

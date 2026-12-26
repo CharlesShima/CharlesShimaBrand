@@ -102,3 +102,5 @@ header button[aria-label*="menu" i]{color:#fff!important}
 .testimonial-circle figcaption{order:4;margin-top:10px!important}
 .testimonial-circle blockquote{-webkit-line-clamp:4!important;flex:0 0 auto}
 .rx-overlay{z-index:9999!important}
+
+.testimonial-circle blockquote,.h26-testimonial .rx-quote{font-size:1rem!important;line-height:1.55!important;max-height:6.2em}

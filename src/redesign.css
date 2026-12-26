@@ -107,3 +107,8 @@ header button[aria-label*="menu" i]{color:#fff!important}
 
 .testimonial-circle__avatar,.h26-avatar{width:54px!important;height:54px!important;aspect-ratio:1;flex:none!important}
 .testimonial-circle blockquote{max-height:none}
+
+.rx-feature-card{max-width:760px;margin:0 auto 28px;background:linear-gradient(145deg,#fff,#fff3d6)!important;border:2px solid var(--rx-marigold)!important}
+.rx-feature-card h3{font-size:clamp(1.5rem,5vw,2.2rem)!important}
+main textarea{height:118px!important;max-height:140px!important;min-height:96px!important;resize:vertical}
+main form{max-width:680px}

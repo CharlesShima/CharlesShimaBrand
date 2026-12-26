@@ -24,7 +24,7 @@ async function saveBooking(payload) {
   const { error } = await supabase.from('bookings').insert(payload)
   if (error) throw error
 }
-function BookingForm({ kind }) {
+export function BookingForm({ kind }) {
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
   async function submit(e) {
@@ -64,7 +64,7 @@ function BookingForm({ kind }) {
       {status && <p role="status">{status}</p>}
     </form>)
 }
-function GuideForm() {
+export function GuideForm() {
   const [status, setStatus] = useState('')
   async function submit(e) {
     e.preventDefault(); const f = new FormData(e.currentTarget)
@@ -96,7 +96,7 @@ export default function Home2026() {
             <p className="h26-sub">I believe the future of travel is Travel Commerce.</p>
             <p className="h26-line">I'm championing a new economic opportunity at the intersection of travel, content, entrepreneurship and technology.</p>
             <p className="h26-bio">Charles Shima is a speaker and builder working with tourism boards, travel conferences and podcasts first, and then with aspiring Travelpreneurs who want to build in travel. His work brings speaking first, with coaching as a secondary path for people ready to act.</p>
-            <div className="h26-ctas"><a className="h26-btn" href="#speaking">Invite Charles to speak</a><a className="h26-btn ghost" href="#coaching">Coaching and free guide</a></div>
+            <div className="h26-ctas"><a className="h26-btn" href="/speaking">Invite Charles to speak</a><a className="h26-btn ghost" href="/coaching">Coaching and free guide</a></div>
             <div className="h26-topics"><span>Travelpreneur Economy</span><span>Travel Commerce</span><span>AI in travel</span></div>
           </div>
           <figure className="h26-portrait"><img src="/images/Charles_Shima_Feature_25_g65b.jpg" alt="Portrait of Charles Shima" /></figure>
@@ -104,7 +104,7 @@ export default function Home2026() {
       </section>
       <section className="h26-section cream"><div className="h26-wrap">
         <p className="h26-eyebrow dark">Stages and features</p><h2>On stages shaping travel's next chapter</h2>
-        <div className="h26-grid stages">{stages.map(s => {
+        <section className="clean-section clean-wrap" aria-label="Two ways to work with Charles"><h2>Two ways to work with Charles</h2><div className="clean-grid"><article className="clean-card"><h3>Speaking</h3><p>For tourism boards, conferences and podcasts: the Travelpreneur Economy, Travel Commerce and AI in travel.</p><p><a className="clean-cta" href="/speaking">Explore speaking</a></p></article><article className="clean-card"><h3>Coaching</h3><p>For aspiring Travelpreneurs building a travel business with a clear offer and a route to revenue.</p><p><a className="clean-cta clean-cta--light" href="/coaching">Explore coaching</a></p></article></div><div className="clean-proof" aria-label="Proof"><span>Destination Colombia Roadshow</span><span>Black Innovation Zone</span><span>Black Travel Expo</span><span>Phocuswright scholarship recipient</span><span>Founder Games</span></div></section><div className="h26-grid stages">{stages.map(s => {
           const card = <><div className="h26-img"><img src={s.img} alt={s.title} loading="lazy" /></div><h3>{s.title}</h3><p>{s.sub}</p></>
           return s.href ? <a key={s.title} className="h26-card" href={s.href} target="_blank" rel="noreferrer">{card}</a> : <article key={s.title} className="h26-card">{card}</article>
         })}</div>
@@ -126,11 +126,11 @@ export default function Home2026() {
       </div></section>
       <section className="h26-section" id="speaking"><div className="h26-wrap h26-grid two align">
         <div><p className="h26-eyebrow dark">Speaking</p><h2>Invite Charles to speak</h2><p>For tourism boards, travel conferences and podcasts. Topics include the Travelpreneur Economy, Travel Commerce, and AI in travel.</p></div>
-        <BookingForm kind="speaking" />
+        <p><a className="clean-cta" href="/speaking#invite">Invite Charles to speak</a></p>
       </div></section>
       <section className="h26-section cream" id="coaching"><div className="h26-wrap h26-grid two align">
         <div><p className="h26-eyebrow dark">Coaching</p><h2>For aspiring Travelpreneurs</h2><p>Coaching is secondary to speaking and is for people building, or ready to build, in travel.</p></div>
-        <BookingForm kind="coaching" />
+        <p><a className="clean-cta" href="/coaching#request">Request coaching</a></p>
       </div></section>
       <section className="h26-section purple" id="guide"><div className="h26-wrap">
         <p className="h26-eyebrow">Free guide</p><h2>Free Guide for Aspiring Travelpreneurs</h2><p>Start with the guide, then reach out when you are ready to build.</p><GuideForm />

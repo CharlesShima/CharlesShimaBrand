@@ -37,12 +37,12 @@ export default function Post() {
   }, [slug])
 
   if (post === undefined) return <div className="wrap narrow section" aria-busy="true" />
-  if (post === null) return <NotFound />
+  const shownPost = post || (slug===SHOPIFY_SLUG ? {...shopifyPost,body:shopifyPost.content,cover_url:shopifyPost.cover_image_url} : null); if (shownPost === null) return <NotFound />
 
-  const url = `${SITE_URL}/blog/${post.slug}`
-  const faq = post.faq_enabled && Array.isArray(post.faq) ? post.faq.filter((f) => f.q?.trim() && f.a?.trim()) : []
-  const videos = Array.isArray(post.videos) ? post.videos : []
-  const videosTop = post.video_position === 'top'
+  const url = `${SITE_URL}/blog/${shownPost.slug}`
+  const faq = shownPost.faq_enabled && Array.isArray(shownPost.faq) ? shownPost.faq.filter((f) => f.q?.trim() && f.a?.trim()) : []
+  const videos = Array.isArray(shownPost.videos) ? shownPost.videos : []
+  const videosTop = shownPost.video_position === 'top'
   const schemas = [
     {
       '@context': 'https://schema.org',
@@ -50,7 +50,7 @@ export default function Post() {
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
         { '@type': 'ListItem', position: 2, name: 'Perspectives', item: `${SITE_URL}/perspectives` },
-        { '@type': 'ListItem', position: 3, name: post.title, item: url },
+        { '@type': 'ListItem', position: 3, name: shownPost.title, item: url },
       ],
     },
   ]
@@ -60,11 +60,11 @@ export default function Post() {
       '@type': 'FAQPage',
       mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q.trim(), acceptedAnswer: { '@type': 'Answer', text: f.a.trim() } })),
     })
-  const date = new Date(post.published_at)
+  const date = new Date(shownPost.published_at)
   const share = [
     ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`],
-    ['X', `https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(post.title)}`],
-    ['WhatsApp', `https://wa.me/?text=${encodeURIComponent(`${post.title} ${url}`)}`],
+    ['X', `https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(shownPost.title)}`],
+    ['WhatsApp', `https://wa.me/?text=${encodeURIComponent(`${shownPost.title} ${url}`)}`],
     ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`],
   ]
 
@@ -72,35 +72,35 @@ export default function Post() {
     <>
       <article className="post">
         <Seo
-          title={post.seo_title || post.title}
-          description={post.seo_description || post.excerpt}
-          image={post.cover_url}
-          imageAlt={post.title}
+          title={shownPost.seo_title || shownPost.title}
+          description={shownPost.seo_description || shownPost.excerpt}
+          image={shownPost.cover_url}
+          imageAlt={shownPost.title}
           type="article"
-          article={{ publishedTime: post.published_at, modifiedTime: post.updated_at || post.published_at }}
+          article={{ publishedTime: shownPost.published_at, modifiedTime: shownPost.updated_at || shownPost.published_at }}
           jsonLd={schemas}
         />
         <header className="wrap narrow post__head">
           <Link to="/perspectives" className="text-link">
             All perspectives
           </Link>
-          <h1 className="display display--post">{post.title}</h1>
-          {post.excerpt && <p className="post__dek">{post.excerpt}</p>}
+          <h1 className="display display--post">{shownPost.title}</h1>
+          {shownPost.excerpt && <p className="post__dek">{shownPost.excerpt}</p>}
           <p className="post__byline">
             <span>
               By <Link to="/about">Charles Shima</Link>, Architect of the Travelpreneur™ Economy
             </span>
             <span>
-              <time dateTime={post.published_at}>
+              <time dateTime={shownPost.published_at}>
                 {date.toLocaleDateString('en-CA', { day: 'numeric', month: 'long', year: 'numeric' })}
               </time>
-              , {readingMinutes(post.body)} min read
+              , {readingMinutes(shownPost.body)} min read
             </span>
           </p>
         </header>
-        {post.cover_url && (
+        {shownPost.cover_url && (
           <div className="wrap post__cover">
-            <img src={post.cover_url} alt={post.title} />
+            <img src={shownPost.cover_url} alt={shownPost.title} />
           </div>
         )}
         {videosTop && (
@@ -109,7 +109,7 @@ export default function Post() {
           </div>
         )}
         <div className="wrap narrow">
-          <Markdown text={post.body} />
+          <Markdown text={shownPost.body} />
           {!videosTop && <VideoList videos={videos} />}
           {faq.length > 0 && (
             <section className="post-faq" aria-labelledby="post-faq-title">

@@ -1167,11 +1167,7 @@ h3 {
   background: var(--purple);
 }
 .venture--emerald {
-  background: var(--emerald);
-  background-image: url('/brand/logo-mark-light.png');
-  background-repeat: no-repeat;
-  background-size: 120px auto;
-  background-position: calc(100% - 1.75rem) 1.75rem;
+  background: #171d35;
 }
 .venture__img img {
   width: 100%;
@@ -1186,9 +1182,9 @@ h3 {
   padding: clamp(1.5rem, 3vw, 2.25rem);
 }
 .venture--emerald .venture__body {
-  justify-content: flex-end;
-  min-height: 340px;
-  padding-top: 170px;
+  justify-content: flex-start;
+  min-height: 0;
+  padding-top: clamp(1.5rem, 3vw, 2.25rem);
 }
 .venture--emerald .venture__link {
   margin-top: 0.5rem;
@@ -1244,8 +1240,8 @@ h3 {
 }
 .topic {
   display: grid;
-  grid-template-columns: 3.5rem 1fr;
-  align-items: baseline;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  align-items: start;
   padding: 1.4rem 0;
   border-bottom: 1px solid var(--mist);
 }
@@ -1256,6 +1252,7 @@ h3 {
   color: var(--purple);
 }
 .topic__title {
+  min-width: 0;
   font-size: clamp(1.2rem, 2.2vw, 1.6rem);
   font-weight: 700;
   font-stretch: 108%;
@@ -2266,19 +2263,18 @@ img,video,iframe{max-width:100%}
 
 /* Illustrated cards and consistent, stacked public forms. */
 .pictogram{display:block;width:150px;height:130px;max-width:100%;margin:0 auto 1rem;overflow:visible}
-.clean-card>.pictogram{width:min(100%,190px);height:150px;margin:0 auto 1rem}
+.clean-card>.pictogram{width:136px;height:116px;margin:0 0 .9rem;padding:8px;border-radius:14px;background:var(--cream)}
 .speaking-format{display:flex;flex-direction:column;align-items:center;text-align:center}
 .speaking-format>.pictogram{height:110px;margin-bottom:.5rem}
 .path__pictogram{width:min(100%,220px);height:160px;margin:0 auto 1rem}
 .offer__pictogram,.step__pictogram{width:128px;height:112px;margin:0 0 1rem}
-.topic__pictogram{width:136px;height:118px;margin:0 0 1rem}
+.topic__pictogram{grid-column:1/-1;grid-row:1;width:136px;height:116px;margin:0 0 .75rem;padding:8px;border-radius:14px;background:var(--cream);justify-self:start}
 .venture__visual{display:flex;align-items:center;justify-content:center;min-height:250px;padding:1.5rem;border-radius:16px}
 .venture__visual img{width:100%;height:220px;object-fit:contain}
 .venture__visual--tourifique{background:var(--cream)}
 .venture__visual--tourifique img{max-width:250px}
-.venture__visual--zaniheza{background:#171d35}
-.venture__visual--zaniheza img{max-width:360px}
-.venture__pictogram{width:88px;height:76px;margin:0 0 .75rem}
+.venture__visual--zaniheza{background:var(--cream)}
+.venture__visual--zaniheza img{max-width:220px;height:210px;padding:12px;border-radius:14px;background:var(--white);box-sizing:border-box}
 .testimonial-circle__avatar{flex:0 0 64px;line-height:1;overflow:hidden}
 .testimonial-circle__avatar img{display:block;flex:0 0 64px}
 .testimonial-circle__avatar:not(:has(img)){display:flex;align-items:center;justify-content:center;text-align:center}

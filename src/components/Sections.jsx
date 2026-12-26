@@ -469,7 +469,6 @@ export function VenturesBlock({ showHead = true }) {
                 <img src={v.image} alt={`${v.name} logo`} loading="lazy" />
               </div>
               <div className="venture__body">
-                <Pictogram kind="venture" className="venture__pictogram" />
                 <p className="venture__role">{v.role}</p>
                 <h3 className="venture__name">{v.name}</h3>
                 {v.tagline && <p className="venture__tagline">{v.tagline}</p>}

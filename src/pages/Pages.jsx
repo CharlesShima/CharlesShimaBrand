@@ -4,6 +4,7 @@ import Seo from '../components/Seo'
 import Faq from '../components/Faq'
 import { useContent } from '../lib/content';import { BookingForm, GuideForm, quotes } from './Home2026'
 import Pictogram from '../components/Pictogram'
+import { mergeTestimonialAvatars } from '../lib/testimonials'
 import {
   AboutBlock,
   ConnectBand,
@@ -141,6 +142,8 @@ const STAGES = [
   ['Founder Games', 'Founder lessons from building Tourifique and ZaNiheza in public.'],
 ]
 export function SpeakingExtras() {
+  const { testimonials: cmsTestimonials = [] } = useContent()
+  const displayedQuotes = mergeTestimonialAvatars(quotes, cmsTestimonials)
   return (
     <>
       <section className="clean-section clean-wrap">
@@ -171,7 +174,7 @@ export function SpeakingExtras() {
         </div>
         <h2>What organizers say</h2>
         <div className="testimonial-circles">
-          {quotes.map((t) => (
+          {displayedQuotes.map((t) => (
             <figure className="testimonial-circle" key={t.name}>
               <TestimonialAvatar testimonial={t} />
               <blockquote>{t.text}</blockquote>

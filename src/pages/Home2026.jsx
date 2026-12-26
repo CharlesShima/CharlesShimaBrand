@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react'
 import { supabase, cmsEnabled as hasSupabase } from '../lib/supabase'
 import Pictogram from '../components/Pictogram'
+import { useContent } from '../lib/content'
+import { mergeTestimonialAvatars } from '../lib/testimonials'
 
 export const quotes = [
   { text: 'Charles delivered a standout speaking engagement that captivated our audience and left a lasting impression. He spoke with authenticity, purpose, and vision.', name: 'Maurice Foley', avatar: '/images/maurice-foley.jpg', role: 'Founder & CEO, Black Travel Expo' },
@@ -110,8 +112,8 @@ export default function Home2026() {
       <section className="h26-section"><div className="h26-wrap">
         <p className="h26-eyebrow dark">Ventures</p><h2>Building the ecosystem</h2>
         <div className="h26-grid two">
-          <a className="h26-venture" href="https://tourifique.com" target="_blank" rel="noreferrer"><img className="h26-mascot" src="/images/Mascot.svg" alt="Tourifique bird" /><Pictogram kind="venture" className="h26-venture-icon" /><h3>Tourifique</h3><p>Software helping Travelpreneurs build, grow and scale online travel businesses with reels. For Travelpreneurs and Experience Providers.</p><span>tourifique.com →</span></a>
-          <a className="h26-venture h26-venture--zaniheza" href="https://zaniheza.com" target="_blank" rel="noreferrer"><img className="h26-zaniheza" src="/images/zaniheza-logo-standard-profile.png" alt="ZaNiheza" /><Pictogram kind="venture" className="h26-venture-icon" /><p>Social planning app for real-life hangouts.</p><strong>Life happens together.</strong><span>zaniheza.com →</span></a>
+          <a className="h26-venture" href="https://tourifique.com" target="_blank" rel="noreferrer"><img className="h26-mascot" src="/images/Mascot.svg" alt="Tourifique bird" /><h3>Tourifique</h3><p>Software helping Travelpreneurs build, grow and scale online travel businesses with reels. For Travelpreneurs and Experience Providers.</p><span>tourifique.com →</span></a>
+          <a className="h26-venture h26-venture--zaniheza" href="https://zaniheza.com" target="_blank" rel="noreferrer"><img className="h26-zaniheza" src="/images/zaniheza-logo-standard-profile.png" alt="ZaNiheza" /><p>Social planning app for real-life hangouts.</p><strong>Life happens together.</strong><span>zaniheza.com →</span></a>
         </div>
       </div></section>
       <section className="h26-section purple" id="guide"><div className="h26-wrap">
@@ -191,6 +193,8 @@ function FeaturedCarousel() {
 function TestimonialCarousel() {
   const trackRef = useRef(null)
   const [activeIndex, setActiveIndex] = useState(0)
+  const { testimonials: cmsTestimonials = [] } = useContent()
+  const displayedQuotes = mergeTestimonialAvatars(quotes, cmsTestimonials)
 
   function updateActiveIndex(event) {
     const track = event.currentTarget
@@ -198,7 +202,7 @@ function TestimonialCarousel() {
     if (!firstSlide) return
     const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0
     const index = Math.round(track.scrollLeft / (firstSlide.getBoundingClientRect().width + gap))
-    setActiveIndex(Math.min(quotes.length - 1, index))
+    setActiveIndex(Math.min(displayedQuotes.length - 1, index))
   }
 
   function goToSlide(index) {
@@ -224,13 +228,13 @@ function TestimonialCarousel() {
             aria-roledescription="carousel"
             aria-label="Organizer testimonials"
           >
-            {quotes.map((quote, index) => (
+            {displayedQuotes.map((quote, index) => (
               <blockquote
                 className="h26-testimonial"
                 key={quote.name}
                 role="group"
                 aria-roledescription="slide"
-                aria-label={`${index + 1} of ${quotes.length}`}
+                aria-label={`${index + 1} of ${displayedQuotes.length}`}
               >
                 <p>“{quote.text}”</p>
                 <footer>
@@ -241,11 +245,11 @@ function TestimonialCarousel() {
             ))}
           </div>
           <div className="h26-carousel-dots" role="group" aria-label="Choose a testimonial">
-            {quotes.map((quote, index) => (
+            {displayedQuotes.map((quote, index) => (
               <button
                 type="button"
                 key={quote.name}
-                aria-label={`Show testimonial ${index + 1} of ${quotes.length}: ${quote.name}`}
+                aria-label={`Show testimonial ${index + 1} of ${displayedQuotes.length}: ${quote.name}`}
                 aria-pressed={activeIndex === index}
                 className={activeIndex === index ? 'is-active' : ''}
                 onClick={() => goToSlide(index)}
@@ -318,7 +322,7 @@ const css = `
 .h26-quote{background:#fff8ec;border-left:6px solid #f2b33d;border-radius:16px;padding:26px;margin:0;line-height:1.65}
 .h26-quote footer{display:flex;flex-direction:column;margin-top:18px}.h26-quote span{color:#666}
 .h26-img.dark{background:#232323;padding:18px;box-sizing:border-box}.h26-img.dark img{max-width:86%}.h26-outlet{font-weight:800;color:#6b3fa0;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}
-.h26-venture{display:flex;flex-direction:column;align-items:flex-start;gap:12px;background:#fff;border-radius:22px;padding:28px;box-shadow:0 10px 30px rgba(75,46,99,.12);min-width:0;text-decoration:none;color:#2b1a3d}.h26-venture h3{font-size:1.7rem}.h26-venture p{color:#444;line-height:1.6}.h26-venture>span{color:#5b2cb4;font-weight:800}.h26-mascot{width:100%;height:230px;object-fit:contain;object-position:left center}.h26-venture--zaniheza{background:#171d35;color:#fff8ec;align-items:center;text-align:center}.h26-venture--zaniheza p{color:#fff8ec}.h26-venture--zaniheza strong{color:#f5a623;font-size:1.3rem}.h26-venture--zaniheza>span{color:#f5a623}.h26-zaniheza{width:100%;height:230px;object-fit:contain}.h26-venture-icon{width:80px;height:70px;margin:0}
+.h26-venture{display:flex;flex-direction:column;align-items:flex-start;gap:12px;background:#fff;border-radius:22px;padding:28px;box-shadow:0 10px 30px rgba(75,46,99,.12);min-width:0;text-decoration:none;color:#2b1a3d}.h26-venture h3{font-size:1.7rem}.h26-venture p{color:#444;line-height:1.6}.h26-venture>span{color:#5b2cb4;font-weight:800}.h26-mascot{width:100%;height:230px;object-fit:contain;object-position:left center}.h26-venture--zaniheza{background:#171d35;color:#fff8ec;align-items:center;text-align:center}.h26-venture--zaniheza p{color:#fff8ec}.h26-venture--zaniheza strong{color:#f5a623;font-size:1.3rem}.h26-venture--zaniheza>span{color:#f5a623}.h26-zaniheza{width:min(100%,240px);height:220px;object-fit:contain;padding:14px;border-radius:18px;background:#fff8ec;box-sizing:border-box}
 .h26-logo{max-width:240px;max-height:90px;width:auto;height:auto;object-fit:contain}
 .h26-logo-fallback{display:flex;align-items:center;gap:14px;font-size:2rem;color:#4b2e63}.h26-logo-fallback img{width:64px;height:64px;object-fit:contain}
 .h26-strip{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.h26-strip span{background:#f3ead8;padding:9px 13px;border-radius:999px;font-weight:700}

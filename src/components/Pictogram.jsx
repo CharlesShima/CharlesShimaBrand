@@ -49,7 +49,7 @@ const SHAPES = {
 }
 
 export default function Pictogram({ kind = 'topic', className = '' }) {
-  const shadowId = useId()
+  const shadowId = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <svg
       className={`pictogram${className ? ` ${className}` : ''}`}

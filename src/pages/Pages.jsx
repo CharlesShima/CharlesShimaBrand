@@ -4,6 +4,7 @@ import Seo from '../components/Seo'
 import Faq from '../components/Faq'
 import { useContent } from '../lib/content';import { BookingForm, GuideForm, quotes } from './Home2026'
 import Pictogram from '../components/Pictogram'
+
 import { mergeTestimonialAvatars } from '../lib/testimonials'
 import {
   AboutBlock,
@@ -257,3 +258,4 @@ export function BlogIndex() {
     </>
   )
 }
+import Testimonials from '../components/Testimonials'

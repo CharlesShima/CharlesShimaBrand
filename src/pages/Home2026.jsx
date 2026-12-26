@@ -124,7 +124,7 @@ export default function Home2026() {
 
 function FeaturedCarousel() {
   const trackRef = useRef(null)
-  const [activeIndex, setActiveIndex] = useState(0)
+  const [activeIndex, setActiveIndex] = useState(0); const [openQuote,setOpenQuote]=useState(null)
 
   function updateActiveIndex(event) {
     const track = event.currentTarget
@@ -192,7 +192,7 @@ function FeaturedCarousel() {
 
 function TestimonialCarousel() {
   const trackRef = useRef(null)
-  const [activeIndex, setActiveIndex] = useState(0)
+  const [activeIndex, setActiveIndex] = useState(0); const [openQuote,setOpenQuote]=useState(null)
   const { testimonials: cmsTestimonials = [] } = useContent()
   const displayedQuotes = mergeTestimonialAvatars(quotes, cmsTestimonials)
 

@@ -176,7 +176,7 @@ export function SpeakingExtras() { const { testimonials = [] } = useContent(); c
               <blockquote>{quote}</blockquote>
               <figcaption>{name}</figcaption>
             </figure>
-          ))}
+          );})}
         </div>
       </section>
       <section className="clean-section clean-wrap" id="invite">

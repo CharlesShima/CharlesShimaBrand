@@ -1,5 +1,5 @@
 // Progressive redesign layer: preserves all content/forms, fixes proportion.
-const MAURICE='/images/testimonial-maurice-foley.jpg';
+
 const ICONS={
  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
  compass:'<circle cx="12" cy="12" r="9"/><path class="fill" d="M15.5 8.5l-2 5-5 2 2-5z"/>',
@@ -99,3 +99,5 @@ let queued=false;function queue(){if(queued)return;queued=true;setTimeout(()=>{q
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',queue);else queue();
 new MutationObserver(queue).observe(document.documentElement,{childList:true,subtree:true});
 setInterval(queue,1500);
+
+const MAURICE='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNFnc9phaSf5y7cw8QpEffNvBXgcHiF5dkx6NrzpkrIA&s=10';

@@ -12,6 +12,7 @@ const defaults = {
   press: D.defaultPress,
   posts: D.defaultPosts,
   bookingTypes: D.defaultBookingTypes,
+  testimonials: [],
 }
 
 function readCache() {
@@ -60,6 +61,7 @@ export function ContentProvider({ children }) {
 
     // Use the CMS value when the request worked; keep the default when it failed.
     const pick = (res, fallback) => (res.error || !res.data ? fallback : res.data)
+    const cachedTestimonials = readCache()?.testimonials
     const next = {
       settings: { ...D.defaultSettings, ...stripEmpty(settings.data?.data || {}) },
       contributions: pick(contributions, defaults.contributions),
@@ -68,6 +70,7 @@ export function ContentProvider({ children }) {
       press: pick(press, defaults.press),
       posts: pick(posts, defaults.posts),
       bookingTypes: pick(bookingTypes, defaults.bookingTypes),
+      testimonials: Array.isArray(cachedTestimonials) ? cachedTestimonials : defaults.testimonials,
     }
     setContent(next)
     writeCache(next)

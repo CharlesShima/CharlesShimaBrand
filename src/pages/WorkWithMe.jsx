@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import Seo from '../components/Seo'
 import Diamond from '../components/Diamond'
 import { PageHero } from '../components/Sections'
@@ -64,7 +64,7 @@ export default function WorkWithMe() {
   return (
     <>
       <Seo title="Work with me" description="Book Charles Shima for a keynote, a coaching session for travel creators, a Tourifique conversation, or storytelling and AI help." />
-      <PageHero title="Work with me" intro={settings.contactBody} />
+      <PageHero title="Work with me" intro={settings.contactBody} /><section className="clean-section clean-wrap"><h2>Choose your path</h2><div className="clean-grid"><article className="clean-card"><h3>Speaking</h3><p>Tourism boards, conferences and podcasts.</p><p><Link className="clean-cta" to="/speaking">Explore speaking</Link></p></article><article className="clean-card"><h3>Coaching</h3><p>Aspiring Travelpreneurs building a travel business.</p><p><Link className="clean-cta clean-cta--light" to="/coaching">Explore coaching</Link></p></article></div><p className="form-privacy">Or send the form below. We use your details only to reply. See the <Link to="/privacy">privacy page</Link>. Email: <a href="mailto:hello@shimacharles.ca">hello@shimacharles.ca</a></p></section>
 
       <section className="section section--tight">
         <div className="wrap book">

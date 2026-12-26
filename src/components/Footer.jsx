@@ -13,7 +13,7 @@ export default function Footer() {
           <img className="site-footer__logo" src={settings.logoLightUrl} alt={settings.siteName} width="240" />
           <p className="site-footer__muted">Championing the Travelpreneur Economy.</p>
         </div>
-        <nav aria-label="Footer">{NAV.map((n) => (<Link key={n.to} to={n.to}>{n.label}</Link>))}</nav>
+        <nav aria-label="Footer">{NAV.map((n) => (<Link key={n.to} to={n.to}>{n.label}</Link>))}<Link to="/work-with-me">Work with me</Link><Link to="/blog">Writing</Link><Link to="/privacy">Privacy</Link></nav>
         <div className="site-footer__contact">
           <a href="mailto:hello@shimacharles.ca">hello@shimacharles.ca</a>
           {wa && <a href={wa} target="_blank" rel="noopener noreferrer">WhatsApp</a>}

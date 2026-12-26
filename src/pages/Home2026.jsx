@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { supabase, cmsEnabled as hasSupabase } from '../lib/supabase'
 import Pictogram from '../components/Pictogram'
 
@@ -91,6 +91,7 @@ export default function Home2026() {
           <figure className="h26-portrait"><img src="/images/Charles_Shima_Feature_25_g65b.jpg" alt="Portrait of Charles Shima" /></figure>
         </div>
       </section>
+      <TestimonialCarousel />
       <section className="h26-proof" aria-label="Selected stages and features">
         <div className="h26-wrap"><span>Destination Colombia Roadshow</span><span>Black Innovation Zone</span><span>Black Travel Expo</span><span>Phocuswright</span><span>Founder Games</span></div>
       </section>
@@ -117,6 +118,86 @@ export default function Home2026() {
       </div></section>
     </div>)
 }
+
+function TestimonialCarousel() {
+  const trackRef = useRef(null)
+  const [activeIndex, setActiveIndex] = useState(0)
+
+  function updateActiveIndex(event) {
+    const track = event.currentTarget
+    const firstSlide = track.firstElementChild
+    if (!firstSlide) return
+    const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0
+    const index = Math.round(track.scrollLeft / (firstSlide.getBoundingClientRect().width + gap))
+    setActiveIndex(Math.min(quotes.length - 1, index))
+  }
+
+  function goToSlide(index) {
+    const track = trackRef.current
+    const slide = track?.children[index]
+    if (!track || !slide) return
+    track.scrollTo({ left: slide.offsetLeft, behavior: 'smooth' })
+    setActiveIndex(index)
+  }
+
+  return (
+    <section className="h26-testimonials" aria-labelledby="h26-testimonials-title">
+      <div className="h26-wrap">
+        <p className="h26-eyebrow dark">Testimonials</p>
+        <h2 id="h26-testimonials-title">What organizers say</h2>
+        <div className="h26-testimonial-carousel">
+          <div
+            className="h26-testimonial-track"
+            ref={trackRef}
+            onScroll={updateActiveIndex}
+            tabIndex={0}
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Organizer testimonials"
+          >
+            {quotes.map((quote, index) => (
+              <blockquote
+                className="h26-testimonial"
+                key={quote.name}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${index + 1} of ${quotes.length}`}
+              >
+                <p>“{quote.text}”</p>
+                <footer>
+                  <QuoteAvatar quote={quote} />
+                  <span><strong>{quote.name}</strong><small>{quote.role}</small></span>
+                </footer>
+              </blockquote>
+            ))}
+          </div>
+          <div className="h26-testimonial-dots" role="group" aria-label="Choose a testimonial">
+            {quotes.map((quote, index) => (
+              <button
+                type="button"
+                key={quote.name}
+                aria-label={`Show testimonial ${index + 1} of ${quotes.length}: ${quote.name}`}
+                aria-pressed={activeIndex === index}
+                className={activeIndex === index ? 'is-active' : ''}
+                onClick={() => goToSlide(index)}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function QuoteAvatar({ quote }) {
+  const [imageFailed, setImageFailed] = useState(false)
+  if (quote.avatar && !imageFailed) {
+    return <span className="h26-quote-avatar"><img src={quote.avatar} alt="" loading="lazy" onError={() => setImageFailed(true)} /></span>
+  }
+  const initials = quote.initials || quote.name.split(' ').map((part) => part[0]).join('')
+  return <span className="h26-quote-avatar" aria-hidden="true">{initials}</span>
+}
+
 const css = `
 .h26{font-family:inherit;color:#2b2b2b;background:#fff8ec;overflow-x:hidden}
 .h26-wrap{max-width:1180px;margin:0 auto;padding:0 24px}
@@ -137,6 +218,20 @@ const css = `
 .h26-topics{display:flex;flex-wrap:wrap;gap:10px}.h26-topics span{border:1px solid rgba(255,248,236,.55);padding:8px 13px;border-radius:999px}
 .h26-section{padding:72px 0;background:#fff}
 .h26-section.cream{background:#fff8ec}.h26-section.purple{background:#4b2e63;color:#fff8ec}
+.h26-testimonials{padding:54px 0;background:#f2eee7;color:#2b1a3d;overflow:hidden}.h26-testimonials h2{margin-bottom:20px}
+.h26-testimonial-carousel{max-width:960px;margin:0 auto}
+.h26-testimonial-track{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:4px 0 12px}
+.h26-testimonial-track::-webkit-scrollbar{display:none}
+.h26-testimonial{flex:0 0 calc(100% - 3.25rem);min-width:0;scroll-snap-align:start;background:#fff;border-left:6px solid #f5a623;border-radius:16px;padding:clamp(20px,4vw,32px);margin:0;color:#2b1a3d;box-shadow:0 10px 28px rgba(30,29,34,.1)}
+.h26-testimonial>p{font-size:clamp(1rem,1.8vw,1.2rem);line-height:1.65;color:#3e3a42}
+.h26-testimonial footer{display:flex;align-items:center;gap:14px;margin-top:20px}
+.h26-testimonial footer>span:last-child{display:grid;gap:3px;line-height:1.4}.h26-testimonial footer small{color:#5c5a63;font-size:.92rem}
+.h26-quote-avatar{display:flex;align-items:center;justify-content:center;flex:0 0 64px;width:64px;height:64px;overflow:hidden;border-radius:50%;border:3px solid #f5a623;background:#efe7dc;color:#3b2a63;font-size:1.1rem;font-weight:800;line-height:1;text-align:center}
+.h26-quote-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.h26-testimonial-dots{display:flex;justify-content:center;align-items:center;gap:10px;padding:12px}
+.h26-testimonial-dots button{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:#a49baa;cursor:pointer}
+.h26-testimonial-dots button.is-active{width:24px;border-radius:99px;background:#5b2cb4}
+.h26-testimonial-dots button:focus-visible{outline:2px solid #5b2cb4;outline-offset:3px}
 .h26-proof{background:#f5a623;color:#2b1a3d;padding:16px 0;font-weight:800}.h26-proof .h26-wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;text-align:center}
 .h26-grid{display:grid;gap:22px}.h26-grid.stages{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.h26-grid.three{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.h26-grid.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.h26-grid.align{align-items:start}
 .h26-card{background:#fff;border-radius:20px;padding:18px;text-decoration:none;color:#2b1a3d;}.h26-card.light,.h26-card.light h3{color:#2b1a3d}.h26-card.light p{color:#444}.h26-listen{margin-top:28px;background:#fff;color:#2b1a3d;border-radius:20px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.18)}.h26-listen h3{color:#2b1a3d;margin:0 0 8px;font-size:1.4rem;line-height:1.3}.h26-listen p{color:#444;line-height:1.6}.h26-listen iframe{width:100%;max-width:100%;border:0;border-radius:12px;display:block}.h26-listen a{color:#6b3fa0;font-weight:700}.h26-card-orig{box-shadow:0 10px 30px rgba(75,46,99,.12);min-width:0}

@@ -141,3 +141,4 @@ export default function Post() {
     </>
   )
 }
+import {shopifyPost,SHOPIFY_SLUG} from '../components/ShopifyCard'

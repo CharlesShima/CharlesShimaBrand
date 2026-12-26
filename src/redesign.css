@@ -90,3 +90,10 @@ main [class*="hero"] img{border-radius:28px}
 .testimonial-circle__avatar img,.h26-avatar img{width:100%!important;height:100%!important;object-fit:cover;object-position:32% 38%}
 .testimonial-circle blockquote{order:1}.testimonial-circle .rx-readmore{order:2}.testimonial-circle figcaption{order:3;flex-wrap:wrap}
 @media(max-width:820px){.testimonial-circles{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 2px 12px;scrollbar-width:none}.testimonial-circles>*{flex:0 0 84%!important;scroll-snap-align:start}}
+
+main footer{background:transparent!important;color:inherit!important}
+main footer a,main footer p,main footer span,main footer strong{color:inherit!important}
+.h26-testimonial footer{margin-top:auto!important;padding-top:14px;border-top:1px solid var(--rx-line);display:flex;align-items:center;gap:12px}
+.h26-testimonial .rx-quote{-webkit-line-clamp:4!important}
+.h26-testimonial .rx-readmore{margin-top:10px}
+header button[aria-label*="menu" i]{color:#fff!important}

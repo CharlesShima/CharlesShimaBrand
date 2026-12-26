@@ -179,7 +179,7 @@ export function SpeakingExtras() { const [openT,setOpenT]=useState(null)
             <figure className="testimonial-circle" key={t.name}>
               <TestimonialAvatar testimonial={t} />
               <blockquote>{t.text}</blockquote>
-              <button type="button" className="rx-readmore" onClick={()=>setOpenT(t)}>Read more</button>{openT===t&&createPortal(<div className="rx-overlay open" onClick={()=>setOpenT(null)}><div className="rx-sheet" role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()}><button type="button" className="rx-close" aria-label="Close" onClick={()=>setOpenT(null)}>×</button><h3>{t.name}</h3><blockquote>{t.text}</blockquote><div className="rx-tfoot"><QuoteAvatar quote={t}/><span><strong>{t.name}</strong><small>{t.role}</small></span></div></div></div>,document.body)}<figcaption className="rx-tfoot"><strong>{t.name}</strong><span>{t.role}</span></figcaption>
+              <button type="button" className="rx-readmore" onClick={()=>setOpenT(t)}>Read more</button>{openT&&openT.name===t.name&&createPortal(<div className="rx-overlay open" onClick={()=>setOpenT(null)}><div className="rx-sheet" role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()}><button type="button" className="rx-close" aria-label="Close" onClick={()=>setOpenT(null)}>×</button><h3>{t.name}</h3><blockquote>{t.text}</blockquote><div className="rx-tfoot"><QuoteAvatar quote={t}/><span><strong>{t.name}</strong><small>{t.role}</small></span></div></div></div>,document.body)}<figcaption className="rx-tfoot"><strong>{t.name}</strong><span>{t.role}</span></figcaption>
             </figure>
           ))}
         </div>

@@ -112,3 +112,5 @@ header button[aria-label*="menu" i]{color:#fff!important}
 .rx-feature-card h3{font-size:clamp(1.5rem,5vw,2.2rem)!important}
 main textarea{height:118px!important;max-height:140px!important;min-height:96px!important;resize:vertical}
 main form{max-width:680px}
+
+.rx-details summary{cursor:pointer;list-style:none}.rx-details summary::-webkit-details-marker{display:none}.rx-details[open]{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -18px 60px rgba(33,26,46,.35);padding:22px 22px 34px;max-height:72vh;overflow:auto;animation:rxUp .28s ease}.rx-details[open] summary{color:var(--rx-purple);font-weight:800;margin-bottom:14px}.rx-details[open] blockquote{font-size:1.08rem;line-height:1.65;color:var(--rx-ink);margin:0}@keyframes rxUp{from{transform:translateY(36px);opacity:.4}to{transform:none;opacity:1}}

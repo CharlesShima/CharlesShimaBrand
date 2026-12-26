@@ -92,9 +92,13 @@ export default function Home2026() {
         </div>
       </section>
       <TestimonialCarousel />
-      <section className="h26-proof" aria-label="Selected stages and features">
-        <div className="h26-wrap"><span>Destination Colombia Roadshow</span><span>Black Innovation Zone</span><span>Black Travel Expo</span><span>Phocuswright</span><span>Founder Games</span></div>
-      </section>
+      <section className="h26-section purple"><div className="h26-wrap">
+        <p className="h26-eyebrow">Featured in</p><h2>Conversations and coverage</h2>
+        <div className="h26-proof" aria-label="Selected stages and features">
+          <div className="h26-wrap"><span>Destination Colombia Roadshow</span><span>Black Innovation Zone</span><span>Black Travel Expo</span><span>Phocuswright</span><span>Founder Games</span></div>
+        </div>
+        <div className="h26-grid three">{features.map(f => <a key={f.href} className="h26-card light" href={f.href} target="_blank" rel="noreferrer"><div className={f.dark ? 'h26-img dark' : 'h26-img'}><img src={f.img} alt={f.outlet} loading="lazy" /></div><p className="h26-outlet">{f.outlet}</p><h3>{f.title}</h3><span>Read or listen →</span></a>)}</div><div className="h26-listen"><h3>Listen: Travel Trends Podcast S3E17, Charles Shima</h3><p>An Immigrant who Built an Afrocentric Platform — the full interview with Dan Christian (1 hr 17 min).</p><iframe title="Listen: Travel Trends Podcast S3E17, Charles Shima" src="https://embed.podcasts.apple.com/ca/podcast/an-immigrant-who-built-an-afrocentric-platform/id1689330635?i=1000653279455" height="175" loading="lazy" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe><p><a href="https://www.traveltrendspodcast.com/episodes/an-immigrant-who-built-an-afrocentric-platform-with-charles-shima-chief-storyteller-tourifique" target="_blank" rel="noreferrer">Open the official Travel Trends episode</a></p></div>
+      </div></section>
       <section className="h26-section cream"><div className="h26-wrap">
         <p className="h26-eyebrow dark">Ways to work together</p><h2>Two ways to work with Charles</h2>
         <div className="h26-grid two">
@@ -108,10 +112,6 @@ export default function Home2026() {
           <a className="h26-venture" href="https://tourifique.com" target="_blank" rel="noreferrer"><img className="h26-mascot" src="/images/Mascot.svg" alt="Tourifique bird" /><Pictogram kind="venture" className="h26-venture-icon" /><h3>Tourifique</h3><p>Software helping Travelpreneurs build, grow and scale online travel businesses with reels. For Travelpreneurs and Experience Providers.</p><span>tourifique.com →</span></a>
           <a className="h26-venture h26-venture--zaniheza" href="https://zaniheza.com" target="_blank" rel="noreferrer"><img className="h26-zaniheza" src="/images/zaniheza-logo-standard-profile.png" alt="ZaNiheza" /><Pictogram kind="venture" className="h26-venture-icon" /><p>Social planning app for real-life hangouts.</p><strong>Life happens together.</strong><span>zaniheza.com →</span></a>
         </div>
-      </div></section>
-      <section className="h26-section purple"><div className="h26-wrap">
-        <p className="h26-eyebrow">Featured in</p><h2>Conversations and coverage</h2>
-        <div className="h26-grid three">{features.map(f => <a key={f.href} className="h26-card light" href={f.href} target="_blank" rel="noreferrer"><div className={f.dark ? 'h26-img dark' : 'h26-img'}><img src={f.img} alt={f.outlet} loading="lazy" /></div><p className="h26-outlet">{f.outlet}</p><h3>{f.title}</h3><span>Read or listen →</span></a>)}</div><div className="h26-listen"><h3>Listen: Travel Trends Podcast S3E17, Charles Shima</h3><p>An Immigrant who Built an Afrocentric Platform — the full interview with Dan Christian (1 hr 17 min).</p><iframe title="Listen: Travel Trends Podcast S3E17, Charles Shima" src="https://embed.podcasts.apple.com/ca/podcast/an-immigrant-who-built-an-afrocentric-platform/id1689330635?i=1000653279455" height="175" loading="lazy" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe><p><a href="https://www.traveltrendspodcast.com/episodes/an-immigrant-who-built-an-afrocentric-platform-with-charles-shima-chief-storyteller-tourifique" target="_blank" rel="noreferrer">Open the official Travel Trends episode</a></p></div>
       </div></section>
       <section className="h26-section purple" id="guide"><div className="h26-wrap">
         <p className="h26-eyebrow">Free guide</p><h2>Free Guide for Aspiring Travelpreneurs</h2><p>Start with the guide, then reach out when you are ready to build.</p><GuideForm />

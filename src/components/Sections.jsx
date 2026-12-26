@@ -673,3 +673,4 @@ export function PageHero({ title, intro, tone }) {
 }
 
 export { Paragraphs }
+import ShopifyCard from './ShopifyCard'

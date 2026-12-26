@@ -236,7 +236,7 @@ function TestimonialCarousel() {
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${displayedQuotes.length}`}
               >
-                <p className="rx-quote">“{quote.text}”</p><button type="button" className="rx-readmore" onClick={()=>setOpenQuote(quote)}>Read more</button>{openQuote===quote&&<div className="rx-overlay open" onClick={()=>setOpenQuote(null)}><div className="rx-sheet" role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()}><button type="button" className="rx-close" aria-label="Close" onClick={()=>setOpenQuote(null)}>×</button><h3>{quote.name}</h3><blockquote>{quote.text}</blockquote><div className="rx-tfoot"><QuoteAvatar quote={quote}/><span><strong>{quote.name}</strong><small>{quote.role}</small></span></div></div></div>
+                <p className="rx-quote">“{quote.text}”</p><button type="button" className="rx-readmore" onClick={()=>setOpenQuote(quote)}>Read more</button>{openQuote===quote&&createPortal(<div className="rx-overlay open" onClick={()=>setOpenQuote(null)}><div className="rx-sheet" role="dialog" aria-modal="true" onClick={e=>e.stopPropagation()}><button type="button" className="rx-close" aria-label="Close" onClick={()=>setOpenQuote(null)}>×</button><h3>{quote.name}</h3><blockquote>{quote.text}</blockquote><div className="rx-tfoot"><QuoteAvatar quote={quote}/><span><strong>{quote.name}</strong><small>{quote.role}</small></span></div></div></div>
                 <footer>
                   <QuoteAvatar quote={quote} />
                   <span><strong>{quote.name}</strong><small>{quote.role}</small></span>
@@ -335,3 +335,4 @@ const css = `
 .h26-guide-form{display:grid;gap:12px;max-width:760px}.h26-guide-form label{display:grid;grid-template-columns:1fr;gap:7px;font-weight:700}.h26-guide-form input{width:100%;min-width:0;box-sizing:border-box}.h26-guide-form button{background:#f2b33d;color:#2b1a3d}
 @media(max-width:820px){.h26-hero{padding:44px 0}.h26-hero-grid{grid-template-columns:1fr;gap:30px}.h26-section{padding:52px 0}.h26-wrap{padding:0 18px}.h26-form{padding:20px}.h26-ctas{flex-direction:column;align-items:stretch}.h26-ctas a{text-align:center}.h26-grid.two{grid-template-columns:1fr}}
 `
+import {createPortal} from 'react-dom'

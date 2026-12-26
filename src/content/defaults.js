@@ -40,7 +40,7 @@ export const defaultSettings = {
   pathABody: 'Start here. Learn the model, pick your first offer, and launch it.',
   pathACta: 'Start with the free guide',
   pathBLabel: 'Path B: monetize',
-  pathBTitle: "Already a aspiring Travelpreneur, but don't know how to monetize?",
+  pathBTitle: "Already an aspiring Travelpreneur, but don't know how to monetize?",
   pathBBody:
     'Earn beyond brand deals — webinars, coaching, e-guides, digital services, e-sims, and curated experiences. I am starting to build and test these five ways with creators.',
   pathBCta: 'Book a coaching session',

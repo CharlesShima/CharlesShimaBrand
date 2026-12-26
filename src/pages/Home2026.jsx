@@ -97,7 +97,8 @@ export default function Home2026() {
         <div className="h26-proof" aria-label="Selected stages and features">
           <div className="h26-wrap"><span>Destination Colombia Roadshow</span><span>Black Innovation Zone</span><span>Black Travel Expo</span><span>Phocuswright</span><span>Founder Games</span></div>
         </div>
-        <div className="h26-grid three">{features.map(f => <a key={f.href} className="h26-card light" href={f.href} target="_blank" rel="noreferrer"><div className={f.dark ? 'h26-img dark' : 'h26-img'}><img src={f.img} alt={f.outlet} loading="lazy" /></div><p className="h26-outlet">{f.outlet}</p><h3>{f.title}</h3><span>Read or listen →</span></a>)}</div><div className="h26-listen"><h3>Listen: Travel Trends Podcast S3E17, Charles Shima</h3><p>An Immigrant who Built an Afrocentric Platform — the full interview with Dan Christian (1 hr 17 min).</p><iframe title="Listen: Travel Trends Podcast S3E17, Charles Shima" src="https://embed.podcasts.apple.com/ca/podcast/an-immigrant-who-built-an-afrocentric-platform/id1689330635?i=1000653279455" height="175" loading="lazy" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe><p><a href="https://www.traveltrendspodcast.com/episodes/an-immigrant-who-built-an-afrocentric-platform-with-charles-shima-chief-storyteller-tourifique" target="_blank" rel="noreferrer">Open the official Travel Trends episode</a></p></div>
+        <FeaturedCarousel />
+        <div className="h26-listen"><h3>Listen: Travel Trends Podcast S3E17, Charles Shima</h3><p>An Immigrant who Built an Afrocentric Platform — the full interview with Dan Christian (1 hr 17 min).</p><iframe title="Listen: Travel Trends Podcast S3E17, Charles Shima" src="https://embed.podcasts.apple.com/ca/podcast/an-immigrant-who-built-an-afrocentric-platform/id1689330635?i=1000653279455" height="175" loading="lazy" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe><p><a href="https://www.traveltrendspodcast.com/episodes/an-immigrant-who-built-an-afrocentric-platform-with-charles-shima-chief-storyteller-tourifique" target="_blank" rel="noreferrer">Open the official Travel Trends episode</a></p></div>
       </div></section>
       <section className="h26-section cream"><div className="h26-wrap">
         <p className="h26-eyebrow dark">Ways to work together</p><h2>Two ways to work with Charles</h2>
@@ -117,6 +118,74 @@ export default function Home2026() {
         <p className="h26-eyebrow">Free guide</p><h2>Free Guide for Aspiring Travelpreneurs</h2><p>Start with the guide, then reach out when you are ready to build.</p><GuideForm />
       </div></section>
     </div>)
+}
+
+function FeaturedCarousel() {
+  const trackRef = useRef(null)
+  const [activeIndex, setActiveIndex] = useState(0)
+
+  function updateActiveIndex(event) {
+    const track = event.currentTarget
+    const firstSlide = track.firstElementChild
+    if (!firstSlide) return
+    const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0
+    const index = Math.round(track.scrollLeft / (firstSlide.getBoundingClientRect().width + gap))
+    setActiveIndex(Math.min(features.length - 1, index))
+  }
+
+  function goToSlide(index) {
+    const track = trackRef.current
+    const slide = track?.children[index]
+    if (!track || !slide) return
+    track.scrollTo({ left: slide.offsetLeft, behavior: 'smooth' })
+    setActiveIndex(index)
+  }
+
+  return (
+    <div className="h26-featured-carousel">
+      <div
+        className="h26-featured-track"
+        ref={trackRef}
+        onScroll={updateActiveIndex}
+        tabIndex={0}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Featured interviews and coverage"
+      >
+        {features.map((feature, index) => (
+          <a
+            key={feature.href}
+            className="h26-card light h26-featured-card"
+            href={feature.href}
+            target="_blank"
+            rel="noreferrer"
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${index + 1} of ${features.length}: ${feature.outlet}`}
+          >
+            <div className={feature.dark ? 'h26-img dark' : 'h26-img'}>
+              <img src={feature.img} alt={feature.outlet} loading="lazy" />
+            </div>
+            <p className="h26-outlet">{feature.outlet}</p>
+            <h3>{feature.title}</h3>
+            <span>Read or listen →</span>
+          </a>
+        ))}
+      </div>
+      <div className="h26-carousel-dots" role="group" aria-label="Choose featured coverage">
+        {features.map((feature, index) => (
+          <button
+            type="button"
+            key={feature.href}
+            aria-label={`Show featured item ${index + 1} of ${features.length}: ${feature.outlet}`}
+            aria-pressed={activeIndex === index}
+            className={activeIndex === index ? 'is-active' : ''}
+            onClick={() => goToSlide(index)}
+          />
+        ))}
+      </div>
+    </div>
+  )
 }
 
 function TestimonialCarousel() {
@@ -171,7 +240,7 @@ function TestimonialCarousel() {
               </blockquote>
             ))}
           </div>
-          <div className="h26-testimonial-dots" role="group" aria-label="Choose a testimonial">
+          <div className="h26-carousel-dots" role="group" aria-label="Choose a testimonial">
             {quotes.map((quote, index) => (
               <button
                 type="button"
@@ -228,10 +297,18 @@ const css = `
 .h26-testimonial footer>span:last-child{display:grid;gap:3px;line-height:1.4}.h26-testimonial footer small{color:#5c5a63;font-size:.92rem}
 .h26-quote-avatar{display:flex;align-items:center;justify-content:center;flex:0 0 64px;width:64px;height:64px;overflow:hidden;border-radius:50%;border:3px solid #f5a623;background:#efe7dc;color:#3b2a63;font-size:1.1rem;font-weight:800;line-height:1;text-align:center}
 .h26-quote-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
-.h26-testimonial-dots{display:flex;justify-content:center;align-items:center;gap:10px;padding:12px}
-.h26-testimonial-dots button{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:#a49baa;cursor:pointer}
-.h26-testimonial-dots button.is-active{width:24px;border-radius:99px;background:#5b2cb4}
-.h26-testimonial-dots button:focus-visible{outline:2px solid #5b2cb4;outline-offset:3px}
+.h26-carousel-dots{display:flex;justify-content:center;align-items:center;gap:10px;padding:12px}
+.h26-carousel-dots button{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:#a49baa;cursor:pointer}
+.h26-carousel-dots button.is-active{width:24px;border-radius:99px;background:#5b2cb4}
+.h26-carousel-dots button:focus-visible{outline:2px solid #5b2cb4;outline-offset:3px}
+.h26-featured-carousel{max-width:100%;margin:0 auto}
+.h26-featured-track{position:relative;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:4px 0 12px}
+.h26-featured-track::-webkit-scrollbar{display:none}
+.h26-featured-card{display:flex;flex-direction:column;gap:10px;flex:0 0 min(340px,calc(100% - 3.25rem));min-width:0;scroll-snap-align:start}
+.h26-featured-card .h26-img{width:100%;min-height:180px}
+.h26-featured-card .h26-outlet{margin:0}
+.h26-featured-card h3{margin:0}
+.h26-featured-card>span{margin-top:auto;color:#5b2cb4;font-weight:800}
 .h26-proof{background:#f5a623;color:#2b1a3d;padding:16px 0;font-weight:800}.h26-proof .h26-wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;text-align:center}
 .h26-grid{display:grid;gap:22px}.h26-grid.stages{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.h26-grid.three{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.h26-grid.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.h26-grid.align{align-items:start}
 .h26-card{background:#fff;border-radius:20px;padding:18px;text-decoration:none;color:#2b1a3d;}.h26-card.light,.h26-card.light h3{color:#2b1a3d}.h26-card.light p{color:#444}.h26-listen{margin-top:28px;background:#fff;color:#2b1a3d;border-radius:20px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.18)}.h26-listen h3{color:#2b1a3d;margin:0 0 8px;font-size:1.4rem;line-height:1.3}.h26-listen p{color:#444;line-height:1.6}.h26-listen iframe{width:100%;max-width:100%;border:0;border-radius:12px;display:block}.h26-listen a{color:#6b3fa0;font-weight:700}.h26-card-orig{box-shadow:0 10px 30px rgba(75,46,99,.12);min-width:0}

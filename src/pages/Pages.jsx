@@ -51,8 +51,7 @@ export function About() {
         type="profile"
       />
       <PageHero title="Who is Shima" intro={settings.proofLine} />
-      <AboutBlock />
-      <VenturesBlock />
+      <AboutBlock /><section className="clean-section clean-wrap"><h2>The ventures behind the story</h2><p>Tourifique and ZaNiheza are where the Travelpreneur Economy is being built in practice.</p><p><Link className="clean-cta clean-cta--light" to="/ventures">Explore the ventures</Link></p></section>
       <ConnectBand />
     </>
   )
@@ -63,7 +62,7 @@ export function Contribute() {
     <>
       <Seo
         title="Coaching for aspiring Travelpreneurs"
-        description="Build with Tourifique, storytelling and content, AI for travel creators, speaking, and coaching and mentorship: five ways Charles Shima helps travel creators earn beyond brand deals."
+        description="Build with Tourifique, storytelling and content, AI for Travelpreneurs, speaking, and coaching and mentorship: five ways Charles Shima helps travel creators earn beyond brand deals."
       />
       <PageHero title="How I help" intro="Five ways to turn what you know about travel into income, beyond brand deals." tone="lilac" />
       <Paths />
@@ -113,7 +112,7 @@ export function Perspectives() {
     <>
       <Seo title="Perspectives" description="Interviews, press features and articles by and about Charles Shima, founder of Tourifique." />
       <PageHero title="Perspectives" intro="Interviews, features and things I've written." />
-      <PressList showHead={false} />
+      <section className="clean-section clean-wrap"><h2>Press and interviews</h2><p>Features, podcasts and conversations, including PhocusWire and Travel Trends. Use the listen links on each feature.</p><p><Link className="clean-cta clean-cta--light" to="/blog">Read the writing</Link></p></section><PressList showHead={false} />
       <Newsletter />
     </>
   )
@@ -140,7 +139,7 @@ const STAGES = [
   ['Phocuswright', 'Scholarship recipient. Travel technology, distribution and where commerce is heading.'],
   ['Founder Games', 'Founder lessons from building Tourifique and ZaNiheza in public.'],
 ]
-const TESTIMONIAL_NAMES = ['Maurice', 'Juan', 'Genevieve', 'Franiece'] const UNUSED_TESTIMONIALS = [
+const TESTIMONIAL_NAMES = ['Maurice', 'Juan', 'Genevieve', 'Franiece']; const UNUSED_TESTIMONIALS = [
   ['Maurice', '/avatars/maurice.jpg', ''],
   ['Juan', '/avatars/juan.jpg', ''],
   ['Genevieve', '/avatars/genevieve.jpg', ''],

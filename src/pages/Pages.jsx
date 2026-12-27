@@ -5,6 +5,7 @@ import Faq from '../components/Faq'
 import { useContent } from '../lib/content';import { BookingForm, GuideForm, quotes } from './Home2026'
 import Pictogram from '../components/Pictogram'
 
+
 import { mergeTestimonialAvatars } from '../lib/testimonials'
 import {
   AboutBlock,
@@ -90,7 +91,7 @@ export function Speaking() {
         intro="Keynotes, panels and workshops on the Travelpreneur™ Economy, Travel Commerce, and AI in travel."
         tone="marigold"
       />
-      <SpeakingTopics />      <SpeakingExtras />
+      <SpeakingProof /><SpeakingTopics />      <SpeakingExtras />
       <SpeakingStrip pageMode />
       <ConnectBand />
     </>
@@ -261,3 +262,4 @@ export function BlogIndex() {
 import Testimonials from '../components/Testimonials'
 import {createPortal} from 'react-dom'
 import ShopifyCard from '../components/ShopifyCard'
+import SpeakingProof from '../components/SpeakingProof'

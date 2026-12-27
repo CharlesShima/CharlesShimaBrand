@@ -18,7 +18,7 @@ import {
   PressList,
   Proof,
   SpeakingStrip,
-  SpeakingTopics,
+  
   Steps,
   Ticker,
   VenturesBlock,
@@ -91,8 +91,7 @@ export function Speaking() {
         intro="Keynotes, panels and workshops on the Travelpreneur™ Economy, Travel Commerce, and AI in travel."
         tone="marigold"
       />
-      <SpeakingProof /><SpeakingTopics />      <SpeakingExtras />
-      <SpeakingStrip pageMode />
+      <SpeakingProof /><SpeakingStrip pageMode /><SpeakingExtras part="proof" />      <SpeakingExtras part="main" />
       <ConnectBand />
     </>
   )
@@ -143,13 +142,13 @@ const STAGES = [
   ['Phocuswright', 'Scholarship recipient. Travel technology, distribution and where commerce is heading.'],
   ['Founder Games', 'Founder lessons from building Tourifique and ZaNiheza in public.'],
 ]
-export function SpeakingExtras() { const [openT,setOpenT]=useState(null)
+export function SpeakingExtras({ part }) { const [openT,setOpenT]=useState(null)
   const { testimonials: cmsTestimonials = [] } = useContent()
   const displayedQuotes = mergeTestimonialAvatars(quotes, cmsTestimonials)
   return (
     <>
       <section className="clean-section clean-wrap">
-        <h2>Speaking topics</h2>
+        {part !== 'proof' && (<><h2>Speaking topics</h2>
         <div className="clean-grid">
           <article className="clean-card"><Pictogram kind="topic" /><h3>The Travelpreneur Economy</h3><p>How independent travel founders, guides and storytellers are becoming a real economic force, and what destinations should do about it.</p></article>
           <article className="clean-card"><Pictogram kind="topic" /><h3>Travel Commerce</h3><p>How travel is discovered, booked and sold now: offers, distribution, trust and the economics behind the trip.</p></article>
@@ -168,7 +167,7 @@ export function SpeakingExtras() { const [openT,setOpenT]=useState(null)
           ))}
         </div>
         <p>Every talk is tailored to the audience and the outcome you need.</p>
-        <h2>Selected stages</h2>
+        </>)}{part !== 'main' && (<><h2>Selected stages</h2>
         <div className="clean-grid">
           {STAGES.map(([name, note]) => (
             <article className="clean-card" key={name}><Pictogram kind="stage" /><h3>{name}</h3><p>{note}</p>{name === 'Phocuswright' && <p><a href="https://www.phocuswright.com" target="_blank" rel="noreferrer">Phocuswright scholarship recipient</a></p>}</article>
@@ -183,19 +182,13 @@ export function SpeakingExtras() { const [openT,setOpenT]=useState(null)
               
             </figure>
           ))}
-        </div>
-      </section>
-      <section className="clean-section clean-wrap" id="invite">
+        </div></>)}</section>
+      {part !== 'proof' && (<section className="clean-section clean-wrap" id="invite">
         <h2>Invite Charles to speak</h2>
         <p>Tell us about the event, audience and date. Prefer email? <a href="mailto:hello@shimacharles.ca">hello@shimacharles.ca</a></p>
         <BookingForm kind="speaking" />
         <p className="form-privacy">We use your details only to reply to this enquiry. See the <Link to="/privacy">privacy page</Link>.</p>
-      </section>
-    </>
-  )
-}
-
-function TestimonialAvatar({ testimonial }) {
+      </section>)}</>) } function TestimonialAvatar({ testimonial }) {
   const [imageFailed, setImageFailed] = useState(false)
   if (testimonial.avatar && !imageFailed) {
     return <span className="testimonial-circle__avatar"><img src={testimonial.avatar} alt="" loading="lazy" onError={() => setImageFailed(true)} /></span>

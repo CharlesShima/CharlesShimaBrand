@@ -97,7 +97,7 @@ export default function Home2026() {
       <section className="h26-section purple"><div className="h26-wrap">
         <p className="h26-eyebrow">Featured in</p><h2>Conversations and coverage</h2>
         <div className="h26-proof" aria-label="Selected stages and features">
-          <div className="h26-wrap"><span>Destination Colombia Roadshow</span><span>Black Innovation Zone</span><span>Black Travel Expo</span><span>Phocuswright</span><span>Founder Games</span></div>
+          <div className="h26-wrap"><a href="/speaking#destination-colombia" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '0.25em' }}>Destination Colombia Roadshow</a><span>Black Innovation Zone</span><span>Black Travel Expo</span><span>Phocuswright</span><span>Founder Games</span></div>
         </div>
         <FeaturedCarousel />
         <div className="h26-listen"><h3>Listen: Travel Trends Podcast S3E17, Charles Shima</h3><p>An Immigrant who Built an Afrocentric Platform — the full interview with Dan Christian (1 hr 17 min).</p><iframe title="Listen: Travel Trends Podcast S3E17, Charles Shima" src="https://embed.podcasts.apple.com/ca/podcast/an-immigrant-who-built-an-afrocentric-platform/id1689330635?i=1000653279455" height="175" loading="lazy" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe><p><a href="https://www.traveltrendspodcast.com/episodes/an-immigrant-who-built-an-afrocentric-platform-with-charles-shima-chief-storyteller-tourifique" target="_blank" rel="noreferrer">Open the official Travel Trends episode</a></p></div>

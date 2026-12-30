@@ -245,7 +245,7 @@ export function BlogIndex() {
     <>
       <Seo title="Writing" description="Writing by Charles Shima on the Travelpreneur Economy, travel commerce and AI in travel." />
       <PageHero title="Writing" intro="Perspectives on the Travelpreneur Economy, travel commerce and building in travel." />
-      <section className="clean-section clean-wrap"><ShopifyCard /></section><PressList />
+      <section className="clean-section clean-wrap"><ShopifyCard /></section>
       <section className="clean-section clean-wrap"><p><Link className="clean-cta clean-cta--light" to="/perspectives">Back to Perspectives</Link></p></section>
       <Newsletter />
       <ConnectBand />

@@ -3,7 +3,7 @@
 // Falls back to the sitemap built with the site if the database can't be reached.
 
 const SITE = 'https://shimacharles.ca'
-const PAGES = ['/', '/about', '/contribute', '/speaking', '/ventures', '/perspectives', '/work-with-me']
+const PAGES = ['/', '/about', '/contribute', '/speaking', '/ventures', '/perspectives', '/blog', '/work-with-me']
 
 export default async (request, context) => {
   try {
@@ -15,7 +15,7 @@ export default async (request, context) => {
       { headers: { apikey: key, Accept: 'application/json' } }
     )
     if (!res.ok) return context.next()
-    const posts = await res.json()
+    const dbPosts = await res.json(); const STATIC_POSTS=[{slug:'from-ecommerce-to-social-commerce-travel-commerce-revolution',published_at:'2026-12-29'},{slug:'what-shopify-taught-me-about-the-future-of-travel-entrepreneurship',published_at:'2026-01-15'}]; const posts=[...STATIC_POSTS,...dbPosts.filter((p)=>!STATIC_POSTS.some((s)=>s.slug===p.slug))]
     const latest = posts[0]?.published_at?.slice(0, 10)
     const entry = (loc, lastmod) =>
       `  <url><loc>${SITE}${loc}</loc>${lastmod ? `<lastmod>${lastmod.slice(0, 10)}</lastmod>` : ''}</url>`

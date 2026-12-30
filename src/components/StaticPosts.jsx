@@ -203,7 +203,7 @@ const updatedContent = `Shopify is a Canadian success story — a startup that g
   ],
 }
 
-shopifyPost.published_at = '2026-11-25T12:00:00'export const staticPosts = [shopifyPost]
+shopifyPost.published_at = '2026-11-25T12:00:00'; export const staticPosts = [shopifyPost]
 
 export function mergeStaticPosts(posts = []) {
   const slugs = new Set(staticPosts.map((p) => p.slug))

@@ -412,7 +412,7 @@ export function SpeakingTopics() {
           </ol>
         </div>
         <aside className="topics__aside reveal-item">
-          {settings.speakerReelUrl && (
+          {false && settings.speakerReelUrl && (
             <a className="reel" href={settings.speakerReelUrl} target="_blank" rel="noopener noreferrer">
               <span className="reel__play" aria-hidden="true" />
               <span className="reel__text">

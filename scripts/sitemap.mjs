@@ -11,7 +11,7 @@ if (existsSync('.env')) {
 
 const site = (process.env.VITE_SITE_URL || 'https://shimacharles.ca').replace(/\/$/, '')
 const pages = ['/', '/about', '/contribute', '/speaking', '/ventures', '/perspectives', '/blog', '/work-with-me']
-const STATIC_POSTS=[{slug:'from-ecommerce-to-social-commerce-travel-commerce-revolution',published_at:'2026-12-29'},{slug:'what-shopify-taught-me-about-the-future-of-travel-entrepreneurship',published_at:'2026-01-15'}]; let posts = [...STATIC_POSTS]
+const STATIC_POSTS=[{slug:'what-shopify-taught-me-about-the-future-of-travel-entrepreneurship',published_at:'2026-12-29'}]
 
 const url = process.env.VITE_SUPABASE_URL
 const key = process.env.VITE_SUPABASE_ANON_KEY
@@ -20,7 +20,7 @@ if (url && key) {
     const res = await fetch(`${url}/rest/v1/posts?select=slug,published_at&published=eq.true`, {
       headers: { apikey: key },
     })
-    if (res.ok) { const dbPosts = await res.json(); posts = [...STATIC_POSTS, ...dbPosts.filter((p) => !STATIC_POSTS.some((s) => s.slug === p.slug))] }
+    if (res.ok) { const dbPosts = await res.json(); posts = [...STATIC_POSTS, ...dbPosts.filter((p) => p.slug !== 'from-ecommerce-to-social-commerce-travel-commerce-revolution' && !STATIC_POSTS.some((s) => s.slug === p.slug))] }
   } catch {
     console.warn('sitemap: could not load posts, writing pages only')
   }

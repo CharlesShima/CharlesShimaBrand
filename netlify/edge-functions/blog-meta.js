@@ -9,7 +9,7 @@
 // Uses the same VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY variables as the site.
 
 const SITE = 'https://shimacharles.ca'
-const NAME = 'Charles Shima'
+const NAME = 'Charles Shima';const STATIC_POSTS={'from-ecommerce-to-social-commerce-travel-commerce-revolution':{slug:'from-ecommerce-to-social-commerce-travel-commerce-revolution',title:'From E-commerce to Social Commerce: Why Travel Needs Its Own Commerce Revolution',excerpt:'The next evolution of digital commerce is emerging at the intersection of short-form video, content creation, and travel experiences.',seo_title:'From E-commerce to Social Commerce: Why Travel Needs Its Own Commerce Revolution | Charles Shima',seo_description:'The next evolution of digital commerce is emerging at the intersection of short-form video, content creation, and travel experiences.',cover_url:'/images/from-ecommerce-to-social-commerce-travel-commerce-revolution/travel-commerce-article-poster-classy.jpg',published_at:'2026-12-29',body:'The next evolution of digital commerce is emerging at the intersection of short-form video, content creation, and travel experiences.'},'what-shopify-taught-me-about-the-future-of-travel-entrepreneurship':{slug:'what-shopify-taught-me-about-the-future-of-travel-entrepreneurship',title:'What Shopify Taught Me About the Future of Travel Entrepreneurship',excerpt:"Two weeks inside Shopify's Commerce Intern program in Toronto changed how I think about travel.",seo_title:'What Shopify Taught Me About Travel Entrepreneurship | Charles Shima',seo_description:"Two weeks inside Shopify's Commerce Intern program in Toronto changed how I think about travel. Here's what commerce platforms taught me — and why travel needs its own.",cover_url:'/images/what-shopify-taught-me-about-the-future-of-travel-entrepreneurship/shopify-article-poster-classy-people.jpg',published_at:'2026-01-15',body:"Two weeks inside Shopify's Commerce Intern program in Toronto changed how I think about travel."}}
 const DEFAULT_IMAGE = `${SITE}/images/og-image.jpg`
 
 export default async (request, context) => {
@@ -19,7 +19,7 @@ export default async (request, context) => {
     if (!slug || slug.includes('/')) return response
     if (!(response.headers.get('content-type') || '').includes('text/html')) return response
 
-    const post = await fetchPost(slug)
+    const post = STATIC_POSTS[slug] || await fetchPost(slug)
     if (!post) return response
 
     const html = render(await response.text(), post)

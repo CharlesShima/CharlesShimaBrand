@@ -340,7 +340,7 @@ export function AboutBlock() {
 
 /* ---------------- Speaking ---------------- */
 export function SpeakingStrip({ showHead = true, pageMode = false }) {
-  const { speaking } = useContent()
+  const { speaking: cmsSpeaking } = useContent(); const speaking = cmsSpeaking.map((s) => /ProColombia Vancouver Summit|Destination Colombia/i.test(s.event || '') ? { ...s, event: 'Destination Colombia Roadshow 2025', role: 'With ProColombia Canada', location: 'Vancouver, Canada', summary: 'Watch the speaking video.', image_url: '/images/procolombia-banner.png', link_url: '#destination-colombia' } : s)
   if (!speaking.length) return null
   return (
     <section className="section section--dark" aria-label="Speaking and appearances">

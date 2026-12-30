@@ -162,7 +162,7 @@ At Tourifique, we're building that infrastructure: Reel-Powered Booking Software
 
 ## 5. The lesson I carry forward
 
-As a Canadian builder, I carry Shopify's example with me: lower the barrier, empower the merchant, and build the ecosystem — not just the transaction.
+As a Canadian builder, I carry the Shopify example with me: lower the barrier, empower the merchant, and build the ecosystem — not just the transaction.
 
 E-commerce gave product sellers their moment. Social commerce gave creators theirs. Travel Commerce is next — and it belongs to the Travelpreneurs™.
 
@@ -196,13 +196,13 @@ const updatedContent = `Shopify is a Canadian success story — a startup that g
   seo_title: 'What Shopify Taught Me About the Future of Travel Entrepreneurship',
   seo_description: "Shopify is a Canadian success story that inspires me to keep building in Canada. I relate to the solution Shopify sold — and travel entrepreneurship needs its own version of it.",
   faq_enabled: true, faq: [
-    { q: 'What does Shopify's example show about travel entrepreneurship?', a: "Shopify is a Canadian success story that inspires Charles to keep building in Canada. He relates to the solution Shopify sold: commerce platforms that lower barriers for merchants, empower creators, and build ecosystems — lessons he applies to travel through Tourifique." },
+    { q: 'What does the Shopify example show about travel entrepreneurship?', a: "Shopify is a Canadian success story that inspires Charles to keep building in Canada. He relates to the solution Shopify sold: commerce platforms that lower barriers for merchants, empower creators, and build ecosystems — lessons he applies to travel through Tourifique." },
     { q: 'What is a Travelpreneur™?', a: 'A Travelpreneur™ is an individual who opens their own online travel store on Tourifique, curates experiences, and earns from the bookings they generate — no inventory or technical skills required.' },
     { q: 'What is Travel Commerce?', a: 'Travel Commerce is the next evolution after e-commerce and social commerce: commerce infrastructure built for travel experiences and the people who inspire them, turning social discovery into bookings.' },
   ],
 }
 
-};shopifyPost.published_at = '2026-11-25T12:00:00'; export const staticPosts = [shopifyPost]
+shopifyPost.published_at = '2026-11-25T12:00:00'; export const staticPosts = [shopifyPost]
 
 export function mergeStaticPosts(posts = []) {
   const slugs = new Set(staticPosts.map((p) => p.slug))

@@ -124,9 +124,11 @@ At Tourifique, we believe this is the beginning of the Travel Commerce era.
 Welcome to the Travelpreneur Economy.
 
 — Charles Shima, Founder, Tourifique
-Explore: https://www.tourifique.com`
+
+Explore: [https://www.tourifique.com](https://www.tourifique.com)`
 
 const shopifyContent = `**Shopify is a Canadian success story — a startup that grew into a global commerce platform — and it inspires me to keep building in Canada. I relate to the solution Shopify sold: giving independent businesses the tools to open a storefront, reach customers, and grow without building everything from scratch. Studying that example gives me a clear understanding of how a commerce platform is built, and what travel is missing.**
+
 
 That example helped shape the thinking behind Tourifique. This is what Shopify's success shows, and how it reshaped my thinking about the future of travel entrepreneurship.
 
@@ -164,7 +166,7 @@ As a Canadian builder, I carry Shopify's example with me: lower the barrier, emp
 
 E-commerce gave product sellers their moment. Social commerce gave creators theirs. Travel Commerce is next — and it belongs to the Travelpreneurs™.
 
-— Charles Shima, Founder, Tourifique`
+— Charles Shima, Founder, Tourifique, `
 
 export const travelCommercePost = {
   id: 'from-ecommerce-to-social-commerce-travel-commerce-revolution',
@@ -181,17 +183,17 @@ export const travelCommercePost = {
   seo_description: 'The next evolution of digital commerce is emerging at the intersection of short-form video, content creation, and travel experiences.',
 }
 
-export const shopifyPost = {
-  id: 'what-shopify-taught-me-about-the-future-of-travel-entrepreneurship',
+const updatedContent = `Shopify is a Canadian success story — a startup that grew into a global commerce platform — and it inspires me to keep building in Canada. I relate to the solution Shopify sold: giving independent businesses the tools to open a storefront, reach customers, and grow without building everything from scratch. Travel entrepreneurship needs its own version of that solution.  ` + travelContent  export const shopifyPost = {
+  export const shopifyPost = { id: 'what-shopify-taught-me-about-the-future-of-travel-entrepreneurship',
   slug: 'what-shopify-taught-me-about-the-future-of-travel-entrepreneurship',
   title: 'What Shopify Taught Me About the Future of Travel Entrepreneurship',
   excerpt: "Shopify is a Canadian success story that inspires me to keep building in Canada. I relate to the solution Shopify sold — and travel entrepreneurship needs its own version of it.",
   cover_image_url: '/images/what-shopify-taught-me-about-the-future-of-travel-entrepreneurship/shopify-article-poster-classy-people.jpg',
   cover_alt: 'Charles Shima Shopify article cover',
   category: 'Travel Commerce',
-  published_at: '2026-01-15T12:00:00',
-  content: shopifyContent,
-  body: shopifyContent,
+  published_at: '2026-12-29T12:00:00',
+  content: updatedContent,
+  body: updatedContent,
   seo_title: 'What Shopify Taught Me About the Future of Travel Entrepreneurship',
   seo_description: "Shopify is a Canadian success story that inspires me to keep building in Canada. I relate to the solution Shopify sold — and travel entrepreneurship needs its own version of it.",
   faq_enabled: true, faq: [
@@ -201,11 +203,11 @@ export const shopifyPost = {
   ],
 }
 
-export const staticPosts = [travelCommercePost, shopifyPost]
+shopifyPost.published_at = '2026-11-25T12:00:00'export const staticPosts = [shopifyPost]
 
 export function mergeStaticPosts(posts = []) {
   const slugs = new Set(staticPosts.map((p) => p.slug))
-  const rest = (posts || []).filter((p) => p && !slugs.has(p.slug))
+  const rest = (posts || []).filter((p) => p && !slugs.has(p.slug) && p.slug !== 'from-ecommerce-to-social-commerce-travel-commerce-revolution')
   return [...staticPosts.map((p) => ({ ...p, cover_url: p.cover_image_url })), ...rest].sort((a, b) => new Date(b.published_at || 0) - new Date(a.published_at || 0))
 }
 

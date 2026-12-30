@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import { supabase } from './supabase'
-import * as D from '../content/defaults'
+import * as D from '../content/defaults';import { mergeStaticPosts } from '../components/StaticPosts.jsx'
 
 const CACHE_KEY = 'shima-content-v1'
 
@@ -10,7 +10,7 @@ const defaults = {
   speaking: D.defaultSpeaking,
   ventures: D.defaultVentures,
   press: D.defaultPress,
-  posts: D.defaultPosts,
+  posts: mergeStaticPosts(D.defaultPosts),
   bookingTypes: D.defaultBookingTypes,
   testimonials: [],
 }
@@ -37,7 +37,7 @@ const ContentContext = createContext({ ...defaults, loading: false, refresh: () 
 export function ContentProvider({ children }) {
   const [content, setContent] = useState(() => {
     const cached = supabase ? readCache() : null
-    return cached ? { ...defaults, ...cached, settings: { ...D.defaultSettings, ...cached.settings } } : defaults
+    return cached ? { ...defaults, ...cached, posts: mergeStaticPosts(cached.posts || defaults.posts), settings: { ...D.defaultSettings, ...cached.settings } } : defaults
   })
   const [loading, setLoading] = useState(Boolean(supabase))
 
@@ -68,7 +68,7 @@ export function ContentProvider({ children }) {
       speaking: pick(speaking, defaults.speaking),
       ventures: pick(ventures, defaults.ventures),
       press: pick(press, defaults.press),
-      posts: pick(posts, defaults.posts),
+      posts: mergeStaticPosts(pick(posts, defaults.posts)),
       bookingTypes: pick(bookingTypes, defaults.bookingTypes),
       testimonials: Array.isArray(cachedTestimonials) ? cachedTestimonials : defaults.testimonials,
     }

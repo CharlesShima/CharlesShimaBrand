@@ -206,7 +206,7 @@ export const staticPosts = [travelCommercePost, shopifyPost]
 export function mergeStaticPosts(posts = []) {
   const slugs = new Set(staticPosts.map((p) => p.slug))
   const rest = (posts || []).filter((p) => p && !slugs.has(p.slug))
-  return [...staticPosts, ...rest].sort((a, b) => new Date(b.published_at || 0) - new Date(a.published_at || 0))
+  return [...staticPosts.map((p) => ({ ...p, cover_url: p.cover_image_url })), ...rest].sort((a, b) => new Date(b.published_at || 0) - new Date(a.published_at || 0))
 }
 
 function Card({ post, delay = 0 }) {

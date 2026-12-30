@@ -141,3 +141,16 @@ main form{max-width:680px}
 .site-footer .footer-social__text small{color:#e9ddff!important;font-size:.72rem;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:640px){.site-footer .footer-socials{max-width:none;gap:8px}.site-footer a.footer-social{min-height:52px;height:52px;padding-right:10px;gap:8px}.site-footer .footer-social__icon{flex-basis:36px;width:36px;height:36px}.site-footer .footer-social__text strong{font-size:.88rem}.site-footer .footer-social__text small{font-size:.66rem}}
 @media(max-width:360px){.site-footer .footer-socials{grid-template-columns:1fr}.site-footer .footer-social--tourifique{grid-column:auto}}
+
+/* Blog/Perspectives/Writing cards 2026-12-29: classy, proportional, equal */
+div:has(>.rx-feature-card){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:stretch;max-width:1040px;margin:0 auto;padding:8px 4px 20px}
+.rx-feature-card{display:flex!important;flex-direction:column;height:100%;max-width:none!important;width:100%;margin:0!important;padding:0!important;overflow:hidden;border:1px solid rgba(23,19,33,.10);border-radius:22px;background:#fffdf8!important;box-shadow:0 18px 45px rgba(23,19,33,.10);text-align:left}
+.rx-feature-card img{width:100%!important;height:auto!important;aspect-ratio:16/10;object-fit:cover;object-position:center;display:block;flex:0 0 auto}
+.rx-feature-card>div{display:flex;flex-direction:column;flex:1 1 auto;gap:10px;padding:22px 24px 24px!important}
+.rx-feature-card .rx-eyebrow,.rx-feature-card p:first-child{font-size:.72rem!important;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.72;margin:0!important}
+.rx-feature-card-title,.rx-feature-card h3{font-size:clamp(1.3rem,2.2vw,1.65rem)!important;line-height:1.28!important;margin:0!important;font-weight:700}
+.rx-feature-card-title a,.rx-feature-card h3 a{text-decoration:none!important;color:inherit!important;background:none!important}
+.rx-feature-card-excerpt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.98rem!important;line-height:1.55!important;opacity:.82;margin:0!important;min-height:4.65em}
+.rx-feature-card>div>a{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;margin-top:auto;padding:10px 20px;border-radius:999px;background:#171321;color:#fff8ec!important;text-decoration:none!important;font-size:.92rem;font-weight:700;line-height:1}
+.rx-feature-card>div>a:hover,.rx-feature-card>div>a:focus-visible{background:#3b2a63}
+@media(max-width:820px){div:has(>.rx-feature-card){display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:18px;padding:6px 2px 18px;scrollbar-width:none}div:has(>.rx-feature-card)::-webkit-scrollbar{display:none}.rx-feature-card{flex:0 0 86%;scroll-snap-align:start}.rx-feature-card>div{padding:20px 20px 22px!important}.rx-feature-card-excerpt{min-height:0}}

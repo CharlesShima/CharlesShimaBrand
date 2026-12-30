@@ -126,9 +126,9 @@ Welcome to the Travelpreneur Economy.
 — Charles Shima, Founder, Tourifique
 Explore: https://www.tourifique.com`
 
-const shopifyContent = `**In January 2026, I spent two weeks inside Shopify's Commerce Intern program in Toronto, interviewing for a role in commerce. I didn't get the role — but I left with something more valuable: a clear understanding of how a commerce platform is built, and what travel is missing.**
+const shopifyContent = `**Shopify is a Canadian success story — a startup that grew into a global commerce platform — and it inspires me to keep building in Canada. I relate to the solution Shopify sold: giving independent businesses the tools to open a storefront, reach customers, and grow without building everything from scratch. Studying that example gives me a clear understanding of how a commerce platform is built, and what travel is missing.**
 
-That experience became the foundation for Tourifique. This is what I learned, and how it reshaped my thinking about the future of travel entrepreneurship.
+That example helped shape the thinking behind Tourifique. This is what Shopify's success shows, and how it reshaped my thinking about the future of travel entrepreneurship.
 
 ## 1. Shopify democratised commerce for product businesses
 
@@ -140,7 +140,7 @@ Travel never had its Shopify moment. If you wanted to sell travel experiences, y
 
 ## 2. The platform mindset: infrastructure over transactions
 
-What struck me most inside Shopify was the obsession with merchant success. The platform doesn't just process transactions — it provides the tools, education, and ecosystem that help merchants grow: apps, analytics, marketing integrations, and a community.
+What stands out most about Shopify is the obsession with merchant success. The platform doesn't just process transactions — it provides the tools, education, and ecosystem that help merchants grow: apps, analytics, marketing integrations, and a community.
 
 Travel platforms, by contrast, have historically been marketplaces that extract commission without empowering the people who create demand. The advisors, creators, and storytellers who inspire trips rarely share in the value they generate.
 
@@ -160,7 +160,7 @@ At Tourifique, we're building that infrastructure: Reel-Powered Booking Software
 
 ## 5. The lesson I carry forward
 
-I didn't join Shopify, but I carry its playbook with me: lower the barrier, empower the merchant, and build the ecosystem — not just the transaction.
+As a Canadian builder, I carry Shopify's example with me: lower the barrier, empower the merchant, and build the ecosystem — not just the transaction.
 
 E-commerce gave product sellers their moment. Social commerce gave creators theirs. Travel Commerce is next — and it belongs to the Travelpreneurs™.
 
@@ -177,7 +177,7 @@ export const travelCommercePost = {
   published_at: '2026-12-29T12:00:00',
   content: travelContent,
   body: travelContent,
-  seo_title: 'From E-commerce to Social Commerce: Why Travel Needs Its Own Commerce Revolution | Charles Shima',
+  seo_title: 'From E-commerce to Social Commerce: Why Travel Needs Its Own Commerce Revolution',
   seo_description: 'The next evolution of digital commerce is emerging at the intersection of short-form video, content creation, and travel experiences.',
 }
 
@@ -185,17 +185,17 @@ export const shopifyPost = {
   id: 'what-shopify-taught-me-about-the-future-of-travel-entrepreneurship',
   slug: 'what-shopify-taught-me-about-the-future-of-travel-entrepreneurship',
   title: 'What Shopify Taught Me About the Future of Travel Entrepreneurship',
-  excerpt: "Two weeks inside Shopify's Commerce Intern program in Toronto changed how I think about travel. Here's what commerce platforms taught me — and why travel needs its own.",
+  excerpt: "Shopify is a Canadian success story that inspires me to keep building in Canada. I relate to the solution Shopify sold — and travel entrepreneurship needs its own version of it.",
   cover_image_url: '/images/what-shopify-taught-me-about-the-future-of-travel-entrepreneurship/shopify-article-poster-classy-people.jpg',
   cover_alt: 'Charles Shima Shopify article cover',
   category: 'Travel Commerce',
   published_at: '2026-01-15T12:00:00',
   content: shopifyContent,
   body: shopifyContent,
-  seo_title: 'What Shopify Taught Me About Travel Entrepreneurship | Charles Shima',
-  seo_description: "Two weeks inside Shopify's Commerce Intern program in Toronto changed how I think about travel. Here's what commerce platforms taught me — and why travel needs its own.",
+  seo_title: 'What Shopify Taught Me About the Future of Travel Entrepreneurship',
+  seo_description: "Shopify is a Canadian success story that inspires me to keep building in Canada. I relate to the solution Shopify sold — and travel entrepreneurship needs its own version of it.",
   faq_enabled: true, faq: [
-    { q: 'What did Charles Shima learn at Shopify?', a: "Inside Shopify's Commerce Intern program in Toronto, Charles learned how commerce platforms lower barriers for merchants, empower creators, and build ecosystems — lessons he applied to travel through Tourifique." },
+    { q: 'What does Shopify's example show about travel entrepreneurship?', a: "Shopify is a Canadian success story that inspires Charles to keep building in Canada. He relates to the solution Shopify sold: commerce platforms that lower barriers for merchants, empower creators, and build ecosystems — lessons he applies to travel through Tourifique." },
     { q: 'What is a Travelpreneur™?', a: 'A Travelpreneur™ is an individual who opens their own online travel store on Tourifique, curates experiences, and earns from the bookings they generate — no inventory or technical skills required.' },
     { q: 'What is Travel Commerce?', a: 'Travel Commerce is the next evolution after e-commerce and social commerce: commerce infrastructure built for travel experiences and the people who inspire them, turning social discovery into bookings.' },
   ],

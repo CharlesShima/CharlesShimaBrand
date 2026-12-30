@@ -75,7 +75,7 @@ export default function Post() {
           title={shownPost.seo_title || shownPost.title}
           description={shownPost.seo_description || shownPost.excerpt}
           image={shownPost.cover_url}
-          imageAlt={shownPost.title}
+          imageAlt={shownPost.cover_alt || shownPost.title}
           type="article"
           article={{ publishedTime: shownPost.published_at, modifiedTime: shownPost.updated_at || shownPost.published_at }}
           jsonLd={schemas}
@@ -100,7 +100,7 @@ export default function Post() {
         </header>
         {shownPost.cover_url && (
           <div className="wrap post__cover">
-            <img src={shownPost.cover_url} alt={shownPost.title} />
+            <img src={shownPost.cover_url} alt={shownPost.cover_alt || shownPost.title} />
           </div>
         )}
         {videosTop && (

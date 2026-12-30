@@ -2318,3 +2318,5 @@ article.rx-feature-card .rx-feature-card-title,article.rx-feature-card .rx-featu
 article.rx-feature-card .rx-feature-card-title a,article.rx-feature-card .rx-feature-card-body>a{box-shadow:none!important}
 article.rx-feature-card .rx-feature-card-body{align-items:flex-start!important}
 article.rx-feature-card .rx-feature-card-body>a{width:auto!important;max-width:max-content!important}
+
+section.page-hero{padding-top:clamp(44px,6vw,72px)!important;padding-bottom:clamp(28px,4vw,48px)!important;min-height:0!important}

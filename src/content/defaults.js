@@ -29,7 +29,7 @@ export const defaultSettings = {
   proofLine:
     'Orphaned at 13. Arrived in Canada at 19 with no money. Built a career at RBC, CMHC and BC Housing. Now building Tourifique, and speaking at Web Summit Vancouver, Black Travel Expo, and Phocuswright.',
   tickerItems:
-    'Web Summit Vancouver\nBlack Travel Expo, Atlanta\nPhocuswright\nProColombia Vancouver Summit\nFounder Games\nTravel Trends\nBIPOC Foundation\nBlack Business Magazine',
+    'Web Summit Vancouver\nBlack Travel Expo, Atlanta\nPhocuswright\nDestination Colombia Roadshow 2025\nFounder Games\nTravel Trends\nBIPOC Foundation\nBlack Business Magazine',
 
   // Two paths
   pathsTitle: 'Two ways in. Pick the one that sounds like you.',
@@ -60,7 +60,7 @@ export const defaultSettings = {
   speakingTopics:
     'Turn Your Travel Knowledge Into Income: 5 Ways Creators Can Earn Beyond Brand Deals\nAI in Travel: TikTok as a Travel Agent\nRwanda Beyond Safari',
   speakerReelUrl: 'https://vt.tiktok.com/ZSpvyyYAm/',
-  speakerReelLabel: 'ProColombia Vancouver Summit',
+  speakerReelLabel: 'Destination Colombia Roadshow 2025',
   speakingCta: 'Share the date, audience and theme, and I will reply with availability.',
 
   // Newsletter
@@ -158,7 +158,7 @@ export const defaultSpeaking = [
   },
   {
     id: 's5',
-    event: 'ProColombia Vancouver Summit',
+    event: 'Destination Colombia Roadshow 2025',
     role: 'Speaker reel',
     event_date: null,
     location: 'Vancouver, Canada',

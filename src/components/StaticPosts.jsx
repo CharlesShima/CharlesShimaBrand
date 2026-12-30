@@ -202,7 +202,7 @@ const updatedContent = `Shopify is a Canadian success story — a startup that g
   ],
 }
 
-shopifyPost.published_at = '2026-11-25T12:00:00'; export const staticPosts = [shopifyPost]
+shopifyPost.published_at = '2026-11-25T12:00:00'; export const staticPosts = [travelCommercePost, shopifyPost]
 
 export function mergeStaticPosts(posts = []) {
   const slugs = new Set(staticPosts.map((p) => p.slug))
@@ -220,8 +220,8 @@ function Card({ post, delay = 0 }) {
         </Link>
         <div className="rx-feature-card-body">
           <p className="eyebrow">{post.category} · {date}</p>
-          <h3><Link to={`/blog/${post.slug}`}>{post.title}</Link></h3>
-          <p>{post.excerpt}</p>
+          <h3 className="rx-feature-card-title"><Link to={`/blog/${post.slug}`}>{post.title}</Link></h3>
+          <p className="rx-feature-card-excerpt">{post.excerpt}</p>
           <Link to={`/blog/${post.slug}`} className="btn btn--ghost">Read article →</Link>
         </div>
       </article>

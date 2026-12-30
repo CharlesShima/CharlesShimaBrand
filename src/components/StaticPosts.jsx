@@ -183,7 +183,7 @@ export const travelCommercePost = {
   seo_description: 'The next evolution of digital commerce is emerging at the intersection of short-form video, content creation, and travel experiences.',
 }
 
-const updatedContent = `Shopify is a Canadian success story — a startup that grew into a global commerce platform — and it inspires me to keep building in Canada. I relate to the solution Shopify sold: giving independent businesses the tools to open a storefront, reach customers, and grow without building everything from scratch. Travel entrepreneurship needs its own version of that solution.  ` + travelContent;export const shopifyPost = {
+}const updatedContent = `Shopify is a Canadian success story — a startup that grew into a global commerce platform — and it inspires me to keep building in Canada. I relate to the solution Shopify sold: giving independent businesses the tools to open a storefront, reach customers, and grow without building everything from scratch. Travel entrepreneurship needs its own version of that solution.  ` + travelContent;export const shopifyPost = {
   export const shopifyPost = { id: 'what-shopify-taught-me-about-the-future-of-travel-entrepreneurship',
   slug: 'what-shopify-taught-me-about-the-future-of-travel-entrepreneurship',
   title: 'What Shopify Taught Me About the Future of Travel Entrepreneurship',
@@ -203,7 +203,7 @@ const updatedContent = `Shopify is a Canadian success story — a startup that g
   ],
 }
 
-shopifyPost.published_at = '2026-11-25T12:00:00'; export const staticPosts = [shopifyPost]
+}shopifyPost.published_at = '2026-11-25T12:00:00'; export const staticPosts = [shopifyPost]
 
 export function mergeStaticPosts(posts = []) {
   const slugs = new Set(staticPosts.map((p) => p.slug))

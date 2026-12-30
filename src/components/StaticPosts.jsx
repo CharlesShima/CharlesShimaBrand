@@ -171,7 +171,7 @@ export const travelCommercePost = {
   slug: 'from-ecommerce-to-social-commerce-travel-commerce-revolution',
   title: 'From E-commerce to Social Commerce: Why Travel Needs Its Own Commerce Revolution',
   excerpt: 'The next evolution of digital commerce is emerging at the intersection of short-form video, content creation, and travel experiences.',
-  cover_image_url: '/images/from-ecommerce-to-social-commerce-travel-commerce-revolution/cover.jpg',
+  cover_image_url: '/images/from-ecommerce-to-social-commerce-travel-commerce-revolution/travel-commerce-article-poster-classy.jpg',
   cover_alt: 'Charles Shima in a hotel lobby wearing a hat, looking at framed artwork.',
   category: 'Travel Commerce',
   published_at: '2026-12-29',
@@ -186,7 +186,7 @@ export const shopifyPost = {
   slug: 'what-shopify-taught-me-about-the-future-of-travel-entrepreneurship',
   title: 'What Shopify Taught Me About the Future of Travel Entrepreneurship',
   excerpt: "Two weeks inside Shopify's Commerce Intern program in Toronto changed how I think about travel. Here's what commerce platforms taught me — and why travel needs its own.",
-  cover_image_url: '/images/what-shopify-taught-me-about-the-future-of-travel-entrepreneurship/shopify-article-poster.jpg',
+  cover_image_url: '/images/what-shopify-taught-me-about-the-future-of-travel-entrepreneurship/shopify-article-poster-classy-people.jpg',
   cover_alt: 'Charles Shima Shopify article cover',
   category: 'Travel Commerce',
   published_at: '2026-01-15',
@@ -194,7 +194,7 @@ export const shopifyPost = {
   body: shopifyContent,
   seo_title: 'What Shopify Taught Me About Travel Entrepreneurship | Charles Shima',
   seo_description: "Two weeks inside Shopify's Commerce Intern program in Toronto changed how I think about travel. Here's what commerce platforms taught me — and why travel needs its own.",
-  faq: [
+  faq_enabled: true, faq: [
     { q: 'What did Charles Shima learn at Shopify?', a: "Inside Shopify's Commerce Intern program in Toronto, Charles learned how commerce platforms lower barriers for merchants, empower creators, and build ecosystems — lessons he applied to travel through Tourifique." },
     { q: 'What is a Travelpreneur™?', a: 'A Travelpreneur™ is an individual who opens their own online travel store on Tourifique, curates experiences, and earns from the bookings they generate — no inventory or technical skills required.' },
     { q: 'What is Travel Commerce?', a: 'Travel Commerce is the next evolution after e-commerce and social commerce: commerce infrastructure built for travel experiences and the people who inspire them, turning social discovery into bookings.' },

@@ -37,7 +37,7 @@ export default function Post() {
   }, [slug])
 
   if (post === undefined) return <div className="wrap narrow section" aria-busy="true" />
-  const shownPost = post || (slug===SHOPIFY_SLUG ? {...shopifyPost,body:shopifyPost.content,cover_url:shopifyPost.cover_image_url} : null); if (shownPost === null) return <NotFound />
+  const staticPost = staticPosts.find((p) => p.slug === slug); const shownPost = staticPost ? {...staticPost,body:staticPost.content,cover_url:staticPost.cover_image_url} : post; if (shownPost === null) return <NotFound />
 
   const url = `${SITE_URL}/blog/${shownPost.slug}`
   const faq = shownPost.faq_enabled && Array.isArray(shownPost.faq) ? shownPost.faq.filter((f) => f.q?.trim() && f.a?.trim()) : []
@@ -141,4 +141,4 @@ export default function Post() {
     </>
   )
 }
-import {shopifyPost,SHOPIFY_SLUG} from '../components/ShopifyCard'
+import { staticPosts } from '../components/StaticPosts.jsx'

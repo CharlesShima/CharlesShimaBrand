@@ -174,7 +174,7 @@ export const travelCommercePost = {
   cover_image_url: '/images/from-ecommerce-to-social-commerce-travel-commerce-revolution/travel-commerce-article-poster-classy.jpg',
   cover_alt: 'Charles Shima in a hotel lobby wearing a hat, looking at framed artwork.',
   category: 'Travel Commerce',
-  published_at: '2026-12-29',
+  published_at: '2026-12-29T12:00:00',
   content: travelContent,
   body: travelContent,
   seo_title: 'From E-commerce to Social Commerce: Why Travel Needs Its Own Commerce Revolution | Charles Shima',
@@ -189,7 +189,7 @@ export const shopifyPost = {
   cover_image_url: '/images/what-shopify-taught-me-about-the-future-of-travel-entrepreneurship/shopify-article-poster-classy-people.jpg',
   cover_alt: 'Charles Shima Shopify article cover',
   category: 'Travel Commerce',
-  published_at: '2026-01-15',
+  published_at: '2026-01-15T12:00:00',
   content: shopifyContent,
   body: shopifyContent,
   seo_title: 'What Shopify Taught Me About Travel Entrepreneurship | Charles Shima',
@@ -210,7 +210,7 @@ export function mergeStaticPosts(posts = []) {
 }
 
 function Card({ post, delay = 0 }) {
-  const date = post.published_at ? new Date(post.published_at + 'T12:00:00').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' }) : ''
+  const date = post.published_at ? new Date(post.published_at.includes('T') ? post.published_at : post.published_at + 'T12:00:00').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' }) : ''
   return (
     <Reveal delay={delay}>
       <article className="rx-feature-card">

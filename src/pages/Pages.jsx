@@ -115,7 +115,7 @@ export function Perspectives() {
     <>
       <Seo title="Perspectives" description="Interviews, press features and articles by and about Charles Shima, founder of Tourifique." />
       <PageHero title="Perspectives" intro="Interviews, features and things I've written." />
-      <section className="clean-section clean-wrap"><ShopifyCard /><h2>Press and interviews</h2><p>Features, podcasts and conversations, including PhocusWire and Travel Trends. Use the listen links on each feature.</p><p><Link className="clean-cta clean-cta--light" to="/blog">Read the writing</Link></p></section><PressList showHead={false} />
+      <section className="clean-section clean-wrap"><ShopifyCard /><h2>Press and interviews</h2><p>Features, podcasts and conversations, including PhocusWire and Travel Trends. Use the listen links on each feature.</p><p><Link className="clean-cta clean-cta--light" to="/blog">Read the writing</Link></p></section><PressList showHead={false} limitPosts={0} />
       <Newsletter />
     </>
   )

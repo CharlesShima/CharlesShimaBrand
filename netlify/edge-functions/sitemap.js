@@ -14,8 +14,8 @@ export default async (request, context) => {
       `${base.replace(/\/$/, '')}/rest/v1/posts?select=slug,published_at&published=eq.true&order=published_at.desc`,
       { headers: { apikey: key, Accept: 'application/json' } }
     )
-    if (!res.ok) return context.next()
-    const dbPosts = await res.json(); const STATIC_POSTS=[{slug:'from-ecommerce-to-social-commerce-travel-commerce-revolution',published_at:'2026-12-29'},{slug:'what-shopify-taught-me-about-the-future-of-travel-entrepreneurship',published_at:'2026-01-15'}]; const posts=[...STATIC_POSTS,...dbPosts.filter((p)=>!STATIC_POSTS.some((s)=>s.slug===p.slug))]
+    /* static posts included even if DB fails */
+    const dbPosts = res.ok ? await res.json() : []; const STATIC_POSTS=[{slug:'from-ecommerce-to-social-commerce-travel-commerce-revolution',published_at:'2026-12-29'},{slug:'what-shopify-taught-me-about-the-future-of-travel-entrepreneurship',published_at:'2026-01-15'}]; const posts=[...STATIC_POSTS,...(Array.isArray(dbPosts) ? dbPosts : []).filter((p)=>!STATIC_POSTS.some((s)=>s.slug===p.slug))]
     const latest = posts[0]?.published_at?.slice(0, 10)
     const entry = (loc, lastmod) =>
       `  <url><loc>${SITE}${loc}</loc>${lastmod ? `<lastmod>${lastmod.slice(0, 10)}</lastmod>` : ''}</url>`

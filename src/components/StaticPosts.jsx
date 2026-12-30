@@ -186,7 +186,7 @@ export const shopifyPost = {
   slug: 'what-shopify-taught-me-about-the-future-of-travel-entrepreneurship',
   title: 'What Shopify Taught Me About the Future of Travel Entrepreneurship',
   excerpt: "Two weeks inside Shopify's Commerce Intern program in Toronto changed how I think about travel. Here's what commerce platforms taught me — and why travel needs its own.",
-  cover_image_url: '/images/shopify-card.jpg',
+  cover_image_url: '/images/what-shopify-taught-me-about-the-future-of-travel-entrepreneurship/shopify-article-poster.jpg',
   cover_alt: 'Charles Shima Shopify article cover',
   category: 'Travel Commerce',
   published_at: '2026-01-15',

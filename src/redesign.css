@@ -154,3 +154,14 @@ div:has(>.rx-feature-card){display:grid!important;grid-template-columns:repeat(2
 .rx-feature-card>div>a{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;margin-top:auto;padding:10px 20px;border-radius:999px;background:#171321;color:#fff8ec!important;text-decoration:none!important;font-size:.92rem;font-weight:700;line-height:1}
 .rx-feature-card>div>a:hover,.rx-feature-card>div>a:focus-visible{background:#3b2a63}
 @media(max-width:820px){div:has(>.rx-feature-card){display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:18px;padding:6px 2px 18px;scrollbar-width:none}div:has(>.rx-feature-card)::-webkit-scrollbar{display:none}.rx-feature-card{flex:0 0 86%;scroll-snap-align:start}.rx-feature-card>div{padding:20px 20px 22px!important}.rx-feature-card-excerpt{min-height:0}}
+
+/* article cards v2: correct Reveal wrapper, no nested boxes or giant empty space */
+section:has(.rx-feature-card){padding-top:clamp(40px,6vw,72px)!important;padding-bottom:clamp(48px,7vw,84px)!important}
+div:has(>*> .rx-feature-card){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:stretch;max-width:1040px;margin:0 auto;padding:8px 4px 20px}
+div:has(>*> .rx-feature-card)>*{min-width:0;height:100%}
+div:has(>.rx-feature-card){display:block!important;padding:0!important;margin:0!important;height:100%}
+.rx-feature-card>a{display:block;line-height:0;text-decoration:none!important}
+.rx-feature-card img{border-radius:0!important}
+.rx-feature-card-body{border:0!important;margin:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+.rx-feature-card .eyebrow{font-size:.72rem!important;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.72;margin:0!important}
+@media(max-width:820px){div:has(>*> .rx-feature-card){display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:18px;padding:6px 2px 18px;scrollbar-width:none}div:has(>*> .rx-feature-card)::-webkit-scrollbar{display:none}div:has(>*> .rx-feature-card)>*{flex:0 0 86%;scroll-snap-align:start;height:auto}.rx-feature-card{height:100%}}

@@ -13,7 +13,7 @@ const site = (process.env.VITE_SITE_URL || 'https://shimacharles.ca').replace(/\
 const pages = ['/', '/about', '/contribute', '/speaking', '/ventures', '/perspectives', '/blog', '/work-with-me']
 const STATIC_POSTS=[{slug:'what-shopify-taught-me-about-the-future-of-travel-entrepreneurship',published_at:'2026-12-29'}]
 
-const url = process.env.VITE_SUPABASE_URL
+let posts = STATIC_POSTS;const url = process.env.VITE_SUPABASE_URL
 const key = process.env.VITE_SUPABASE_ANON_KEY
 if (url && key) {
   try {

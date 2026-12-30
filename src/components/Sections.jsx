@@ -568,7 +568,7 @@ export function Newsletter() {
 /* ---------------- Press and writing ---------------- */
 export function PressList({ showHead = true, limitPosts }) {
   const { press, posts } = useContent()
-  const shownPosts = limitPosts ? posts.slice(0, limitPosts) : posts
+  const shownPosts = limitPosts != null ? posts.slice(0, limitPosts) : posts
   if (!press.length && !shownPosts.length) return null
   return (
     <section className="section section--mist">
